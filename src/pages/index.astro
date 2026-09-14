@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import WorkListItem from '../components/WorkListItem.astro';
+import AiDesignSystems from '../components/AiDesignSystems.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import { featuredWork, selectedWork } from '../data/work.js';
+---
+
+<BaseLayout title="Home">
+  <Hero />
+
+  <FeaturedWork
+    href={featuredWork.href}
+    label={featuredWork.label}
+    title={featuredWork.title}
+    description={featuredWork.description}
+    meta={featuredWork.meta}
+  />
+
+  <section class="selected">
+    <div class="container">
+      <SectionLabel label="More work" />
+      {
+        selectedWork.map((item) => (
+          <WorkListItem href={item.href} title={item.title} description={item.description} />
+        ))
+      }
+    </div>
+  </section>
+
+  <AiDesignSystems />
+</BaseLayout>
+
+<style>
+  .selected {
+    padding-block: var(--space-xl);
+  }
+</style>

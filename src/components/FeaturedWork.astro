@@ -1,0 +1,82 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  title: string;
+  description: string;
+  meta: string;
+}
+
+const { href, label, title, description, meta } = Astro.props;
+---
+
+<section class="featured">
+  <div class="container">
+    <p class="label featured__label">{label}</p>
+    <a href={href} class="featured__link">
+      <h2 class="display featured__title">{title}</h2>
+      <p class="body-l featured__desc">{description}</p>
+      <p class="small featured__meta">{meta}</p>
+      <span class="featured__cta">View case study →</span>
+      <div class="featured__placeholder small">Image coming soon</div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .featured {
+    padding-block: var(--space-xxl);
+    border-top: var(--hairline) solid var(--color-border);
+  }
+
+  .featured__label {
+    margin-bottom: var(--space-md);
+  }
+
+  .featured__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .featured__title {
+    max-width: 16ch;
+    margin-bottom: var(--space-md);
+  }
+
+  .featured__desc {
+    max-width: 48ch;
+    margin-bottom: var(--space-sm);
+  }
+
+  .featured__meta {
+    margin-bottom: var(--space-md);
+  }
+
+  .featured__cta {
+    display: inline-block;
+    color: var(--color-accent);
+    font-size: var(--type-small);
+    font-weight: 500;
+    transition: color var(--transition);
+  }
+
+  .featured__link:hover .featured__cta {
+    color: var(--color-accent-hover);
+  }
+
+  .featured__placeholder {
+    margin-top: var(--space-lg);
+    border: var(--hairline) dashed var(--color-border);
+    color: var(--color-text-secondary);
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--transition);
+  }
+
+  .featured__link:hover .featured__placeholder {
+    border-color: var(--color-text-secondary);
+  }
+</style>

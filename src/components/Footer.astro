@@ -1,0 +1,45 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner small">
+    <span>&copy; {year} Magdalena Linkova</span>
+    <div class="footer__links">
+      <!-- TODO: replace with real LinkedIn URL -->
+      <a href="#" class="footer__link">LinkedIn</a>
+      <!-- TODO: replace with real email address -->
+      <a href="mailto:hello@arfure.com" class="footer__link">Email</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--hairline) solid var(--color-border);
+    margin-top: var(--space-xxl);
+  }
+
+  .footer__inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+  }
+
+  .footer__links {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .footer__link {
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    transition: color var(--transition);
+  }
+
+  .footer__link:hover {
+    color: var(--color-text-primary);
+  }
+</style>

@@ -1,0 +1,139 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: var(--line-relaxed);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.hairline {
+  border: none;
+  border-top: var(--hairline) solid var(--color-border);
+  margin: 0;
+}
+
+/* ---- Typography utilities ---- */
+
+.display {
+  font-size: var(--type-display);
+  line-height: var(--line-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+}
+
+.h1 {
+  font-size: var(--type-h1);
+  line-height: var(--line-tight);
+  letter-spacing: var(--tracking-tight);
+  font-weight: 600;
+}
+
+.h2 {
+  font-size: var(--type-h2);
+  line-height: var(--line-snug);
+  font-weight: 600;
+}
+
+.h3 {
+  font-size: var(--type-h3);
+  line-height: var(--line-snug);
+  font-weight: 500;
+}
+
+.body-l {
+  font-size: var(--type-body-l);
+  line-height: var(--line-relaxed);
+  color: var(--color-text-soft);
+}
+
+.body {
+  font-size: var(--type-body);
+  line-height: var(--line-relaxed);
+  color: var(--color-text-soft);
+}
+
+.small {
+  font-size: var(--type-small);
+  color: var(--color-text-secondary);
+}
+
+.label {
+  font-size: var(--type-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.link {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  border-bottom: var(--hairline) solid var(--color-border);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.link--accent {
+  color: var(--color-accent);
+  border-color: transparent;
+}
+
+.link--accent:hover {
+  color: var(--color-accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

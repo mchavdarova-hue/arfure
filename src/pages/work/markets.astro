@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackToWork from '../../components/BackToWork.astro';
+import CaseStudyHero from '../../components/CaseStudyHero.astro';
+
+const meta = [
+  { label: 'Role', value: 'TBD' },
+  { label: 'Scope', value: 'TBD' },
+  { label: 'Platform', value: 'TBD' },
+  { label: 'Domain', value: 'TBD' },
+];
+---
+
+<BaseLayout title="Markets">
+  <BackToWork />
+  <CaseStudyHero title="Markets" headline="Case study content is on its way." meta={meta} />
+  <section class="coming-soon">
+    <div class="container">
+      <p class="body">This case study will be built out once its content and assets are provided.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .coming-soon {
+    padding-block: var(--space-xl) var(--space-xxl);
+    border-top: var(--hairline) solid var(--color-border);
+  }
+</style>

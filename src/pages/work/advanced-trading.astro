@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackToWork from '../../components/BackToWork.astro';
+import CaseStudyHero from '../../components/CaseStudyHero.astro';
+
+const meta = [
+  { label: 'Role', value: 'Sole UX Designer' },
+  { label: 'Scope', value: 'Strategy · UX · UI · Interaction' },
+  { label: 'Platform', value: 'Bitcoin Suisse Online' },
+  { label: 'Domain', value: 'Fintech · Crypto · Trading' },
+];
+---
+
+<BaseLayout title="Advanced Trading">
+  <BackToWork />
+  <CaseStudyHero
+    title="Advanced Trading"
+    headline="From a simple conversion flow to a professional trading experience."
+    meta={meta}
+  />
+  <section class="coming-soon">
+    <div class="container">
+      <p class="body">
+        The full case study — starting point, trading lifecycle, order architecture,
+        progressive complexity, edge cases and outcome — is being built out next, once the
+        product screenshots are in place.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .coming-soon {
+    padding-block: var(--space-xl) var(--space-xxl);
+    border-top: var(--hairline) solid var(--color-border);
+  }
+
+  .coming-soon p {
+    max-width: 56ch;
+  }
+</style>

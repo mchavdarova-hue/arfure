@@ -1,0 +1,38 @@
+---
+interface Props {
+  href: string | null;
+  title: string;
+  description: string;
+}
+
+const { href, title, description } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag href={href ?? undefined} class:list={['item', { 'item--disabled': !href }]}>
+  <h3 class="h3 item__title">{title}</h3>
+  <p class="small item__desc">{description}</p>
+</Tag>
+
+<style>
+  .item {
+    display: block;
+    padding-block: var(--space-lg);
+    border-top: var(--hairline) solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+    transition: opacity var(--transition);
+  }
+
+  .item__title {
+    margin-bottom: var(--space-xs);
+  }
+
+  .item--disabled {
+    opacity: 0.5;
+  }
+
+  a.item:hover {
+    opacity: 0.75;
+  }
+</style>
