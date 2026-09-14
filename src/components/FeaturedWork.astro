@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   meta: string;
+  image?: { src: string; alt: string };
 }
 
-const { href, label, title, description, meta } = Astro.props;
+const { href, label, title, description, meta, image } = Astro.props;
 ---
 
 <section class="featured">
@@ -18,7 +19,15 @@ const { href, label, title, description, meta } = Astro.props;
       <p class="body-l featured__desc">{description}</p>
       <p class="small featured__meta">{meta}</p>
       <span class="featured__cta">View case study →</span>
-      <div class="featured__placeholder small">Image coming soon</div>
+      {
+        image ? (
+          <div class="featured__image">
+            <img src={image.src} alt={image.alt} loading="lazy" />
+          </div>
+        ) : (
+          <div class="featured__placeholder small">Image coming soon</div>
+        )
+      }
     </a>
   </div>
 </section>
@@ -78,5 +87,15 @@ const { href, label, title, description, meta } = Astro.props;
 
   .featured__link:hover .featured__placeholder {
     border-color: var(--color-text-secondary);
+  }
+
+  .featured__image {
+    margin-top: var(--space-lg);
+    border: var(--hairline) solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .featured__image img {
+    width: 100%;
   }
 </style>

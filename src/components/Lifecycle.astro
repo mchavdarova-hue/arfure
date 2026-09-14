@@ -1,0 +1,89 @@
+---
+interface Step {
+  label: string;
+  description: string;
+}
+
+interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<div class="lifecycle">
+  {
+    steps.map((step, i) => (
+      <div class="lifecycle__step">
+        <span class="label lifecycle__num">{String(i + 1).padStart(2, '0')}</span>
+        <b class="lifecycle__label">{step.label}</b>
+        <span class="small lifecycle__desc">{step.description}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .lifecycle {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: var(--hairline) solid var(--color-border);
+    border-bottom: var(--hairline) solid var(--color-border);
+  }
+
+  .lifecycle__step {
+    padding: var(--space-md) var(--space-sm);
+    border-right: var(--hairline) solid var(--color-border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxs);
+  }
+
+  .lifecycle__step:last-child {
+    border-right: none;
+  }
+
+  .lifecycle__step::after {
+    content: '→';
+    position: absolute;
+    right: -9px;
+    top: var(--space-md);
+    color: var(--color-accent);
+    background: var(--color-bg);
+    padding: 0 2px;
+  }
+
+  .lifecycle__step:last-child::after {
+    display: none;
+  }
+
+  .lifecycle__num {
+    margin-bottom: var(--space-xxs);
+  }
+
+  .lifecycle__label {
+    font-size: var(--type-small);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .lifecycle {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lifecycle__step {
+      border-bottom: var(--hairline) solid var(--color-border);
+    }
+
+    .lifecycle__step::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .lifecycle {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

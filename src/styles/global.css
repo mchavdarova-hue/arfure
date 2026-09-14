@@ -64,6 +64,7 @@ ol {
   line-height: var(--line-tight);
   letter-spacing: var(--tracking-tight);
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .h1 {
@@ -71,6 +72,7 @@ ol {
   line-height: var(--line-tight);
   letter-spacing: var(--tracking-tight);
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .h2 {
@@ -129,6 +131,16 @@ ol {
 
 .link--accent:hover {
   color: var(--color-accent-hover);
+}
+
+.quote {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-tight);
+  max-width: 40ch;
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-md);
+  color: var(--color-text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

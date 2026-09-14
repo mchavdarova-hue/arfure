@@ -5,6 +5,10 @@ export const featuredWork = {
   title: 'Advanced Trading',
   description: 'From a simple conversion flow to a professional trading experience.',
   meta: '0 → 1 · Trading · Fintech · UX Strategy',
+  image: {
+    src: '/images/advanced-trading/hero.png',
+    alt: 'Advanced Trading desktop workspace showing market data, chart and order form',
+  },
 };
 
 // TODO: replace descriptions once Markets / Proof Wallet content is provided.

@@ -2,6 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackToWork from '../../components/BackToWork.astro';
 import CaseStudyHero from '../../components/CaseStudyHero.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import ImagePair from '../../components/ImagePair.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import Lifecycle from '../../components/Lifecycle.astro';
+import ImageGrid from '../../components/ImageGrid.astro';
+import ImageSpecimen from '../../components/ImageSpecimen.astro';
+import NextCaseStudy from '../../components/NextCaseStudy.astro';
+
+const img = (name) => `/images/advanced-trading/${name}`;
 
 const meta = [
   { label: 'Role', value: 'Sole UX Designer' },
@@ -9,33 +18,687 @@ const meta = [
   { label: 'Platform', value: 'Bitcoin Suisse Online' },
   { label: 'Domain', value: 'Fintech · Crypto · Trading' },
 ];
+
+const tensions = [
+  {
+    title: 'Depth',
+    description: 'Professional traders need multiple order types and execution strategies.',
+  },
+  {
+    title: 'Clarity',
+    description: "The product still needs to be understandable to users who aren't experts.",
+  },
+  {
+    title: 'Risk',
+    description:
+      'The interface deals with real money, so ambiguous states and unclear actions have consequences.',
+  },
+  {
+    title: 'Continuity',
+    description:
+      "The experience doesn't end when the user submits an order. Orders need to be monitored and managed afterwards.",
+  },
+];
+
+const lifecycleSteps = [
+  { label: 'Discover', description: 'Find the right market' },
+  { label: 'Configure', description: 'Define what and how to trade' },
+  { label: 'Review', description: 'Understand the order' },
+  { label: 'Execute', description: 'Submit the trade' },
+  { label: 'Monitor', description: 'Track execution' },
+  { label: 'Manage', description: 'Cancel or inspect' },
+];
+
+const discoveryReasons = [
+  {
+    title: 'Search the asset universe',
+    description: "Users can find an instrument without already knowing where it lives in the product.",
+  },
+  {
+    title: 'Filter the market',
+    description: 'Hot, New, Gainers, Losers, Categories and Ecosystems support different discovery intents.',
+  },
+  {
+    title: 'Compare signal, not decoration',
+    description: 'Price, 24h movement, volume and mini charts provide enough context to choose a market.',
+  },
+  {
+    title: 'Keep the path to trading direct',
+    description: 'Discovery is part of the trading flow rather than a separate destination.',
+  },
+];
+
+const complexityReasons = [
+  {
+    title: 'Start with the core decision',
+    description: 'Buy / Sell → Order Type → Execution Strategy establishes the main path.',
+  },
+  {
+    title: 'Reveal parameters when relevant',
+    description:
+      'Additional controls appear because of the selected strategy rather than because the product can expose them.',
+  },
+  {
+    title: 'Keep financial context visible',
+    description: 'Available balance, estimated price and fees stay close to the decision.',
+  },
+  {
+    title: "Don't hide complexity",
+    description:
+      'Structure it so an experienced trader can reach depth without forcing everyone through it.',
+  },
+];
+
+const edgeCases = [
+  {
+    src: img('edge-stale.png'),
+    alt: 'Order form showing a stale or unavailable price warning',
+    title: 'Stale / unavailable price',
+    description: 'Stop the execution path, explain why the quote cannot be used, and provide a recovery path.',
+  },
+  {
+    src: img('edge-minimum.png'),
+    alt: 'Order form showing a minimum order size validation error',
+    title: 'Minimum order size',
+    description: 'Validate before execution and explain the constraint where the user can act on it.',
+  },
+  {
+    src: img('edge-fee.png'),
+    alt: 'Order form showing a minimum trading fee warning',
+    title: 'Minimum trading fee',
+    description: 'Surface the economic implication before confirmation rather than after submission.',
+  },
+];
+
+const lifecycleStates = [
+  { title: 'Open', description: 'The order has been submitted and is waiting for execution.' },
+  { title: 'Partially filled', description: 'Execution progress is visible rather than hidden behind details.' },
+  { title: 'Filled', description: 'The terminal state is clear and distinguishable from active orders.' },
+  { title: 'Manage', description: 'Active orders expose the actions that remain available.' },
+];
+
+const whatChanged = [
+  { title: 'One transaction → a lifecycle', description: 'Discover → Configure → Review → Execute → Monitor → Manage.' },
+  { title: 'Simple orders → professional execution', description: 'Market, Limit, Stop and advanced execution strategies.' },
+  { title: 'Happy path → real-world trading', description: 'Validation, pricing problems, minimums, fees and post-trade states.' },
+  { title: 'Desktop → multi-surface product', description: 'The underlying trading model extends to mobile with a different information hierarchy.' },
+];
 ---
 
-<BaseLayout title="Advanced Trading">
+<BaseLayout
+  title="Advanced Trading"
+  description="Case study: how Advanced Trading turned a single-transaction conversion flow into a professional trading lifecycle."
+>
   <BackToWork />
+
   <CaseStudyHero
     title="Advanced Trading"
     headline="From a simple conversion flow to a professional trading experience."
+    intro="I designed the trading experience from 0 → 1 — introducing professional order types, advanced execution strategies, market discovery, order management and responsive trading, while keeping the experience understandable and safe."
     meta={meta}
-  />
-  <section class="coming-soon">
+  >
+    <div class="mac">
+      <div class="mac__top">
+        <span class="mac__camera"></span>
+        <div class="mac__screen">
+          <img src={img('hero.png')} alt="Advanced Trading desktop workspace" />
+        </div>
+      </div>
+      <div class="mac__base"></div>
+    </div>
+  </CaseStudyHero>
+
+  <section class="section">
     <div class="container">
-      <p class="body">
-        The full case study — starting point, trading lifecycle, order architecture,
-        progressive complexity, edge cases and outcome — is being built out next, once the
-        product screenshots are in place.
+      <div class="section-head">
+        <SectionLabel number="01" label="Starting point" />
+        <div>
+          <h2 class="h2 section-head__title">
+            The product was built around conversion, not trading.
+          </h2>
+          <p class="body-l section-head__lead">
+            The existing experience was designed around one simple transaction: From → To →
+            Amount → Review. That model worked for conversion, but it wasn't a foundation for
+            professional trading.
+          </p>
+        </div>
+      </div>
+
+      <ImagePair
+        items={[
+          {
+            src: img('before-filled.png'),
+            alt: 'The original Instant Execution conversion flow',
+            caption: 'BEFORE — the old conversion flow',
+          },
+          {
+            src: img('hero.png'),
+            alt: 'The new Advanced Trading workspace',
+            caption: 'AFTER — trading lifecycle and professional workspace',
+          },
+        ]}
+      />
+
+      <p class="quote section-quote">
+        The problem wasn't "how do we make the old form more advanced?" It was "what should a
+        professional trading experience be?"
       </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="02" label="What made it hard" />
+        <div>
+          <h2 class="h2 section-head__title">
+            We weren't adding features to a trading product. We were turning a conversion
+            product into one.
+          </h2>
+          <p class="body-l section-head__lead">
+            The new experience had to introduce professional depth without making every user
+            deal with it at once.
+          </p>
+        </div>
+      </div>
+      <CardGrid items={tensions} cols={4} />
+      <p class="body section-close">
+        I treated these constraints as product-design problems rather than individual UI
+        problems.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="03" label="The trading journey" />
+        <div>
+          <h2 class="h2 section-head__title">I designed the trading lifecycle first.</h2>
+          <p class="body-l section-head__lead">
+            Instead of designing isolated screens, I defined the product around the lifecycle
+            of a trade.
+          </p>
+        </div>
+      </div>
+      <Lifecycle steps={lifecycleSteps} />
+      <p class="body section-close">
+        This became the spine of the product. Every feature had to answer two questions:
+        where does this belong in the lifecycle, and what does the user need at this moment?
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="04" label="Market discovery" />
+        <div>
+          <h2 class="h2 section-head__title">Trading starts before the order form.</h2>
+          <p class="body-l section-head__lead">
+            The market experience gives users a way to scan, filter and compare instruments
+            before committing to an order.
+          </p>
+        </div>
+      </div>
+      <figure class="image-full">
+        <img src={img('market-discovery.png')} alt="Market discovery picker showing multiple assets, filters and price data" />
+        <figcaption class="small image-full__caption">
+          Search → filter → compare → select → trade
+        </figcaption>
+      </figure>
+      <div class="reason-spacer">
+        <CardGrid items={discoveryReasons} cols={2} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="05" label="Order architecture" />
+        <div>
+          <h2 class="h2 section-head__title">One interaction model. Multiple ways to execute.</h2>
+          <p class="body-l section-head__lead">
+            I kept the underlying order model consistent while allowing parameters to change
+            according to the selected strategy.
+          </p>
+        </div>
+      </div>
+      <figure class="image-full">
+        <img src={img('order-architecture.png')} alt="Order type and execution strategy architecture" />
+      </figure>
+      <p class="quote section-quote">One mental model. Different levels of control.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="06" label="Progressive complexity" />
+        <div>
+          <h2 class="h2 section-head__title">
+            The interface gets more powerful without getting louder.
+          </h2>
+          <p class="body-l section-head__lead">
+            The full workspace brings market context, chart, order configuration, pricing,
+            balance, fees and execution messaging together — but with a clear hierarchy.
+          </p>
+        </div>
+      </div>
+      <figure class="image-full">
+        <img src={img('complexity.png')} alt="Full Advanced Trading workspace showing market list, chart and order form" />
+        <figcaption class="small image-full__caption">
+          Market context + chart + order configuration + execution information
+        </figcaption>
+      </figure>
+      <div class="reason-spacer">
+        <CardGrid items={complexityReasons} cols={2} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="07" label="Education" />
+        <div>
+          <h2 class="h2 section-head__title">
+            Some trading concepts need explanation, not just a label.
+          </h2>
+          <p class="body-l section-head__lead">
+            For unfamiliar concepts such as stop loss, contextual explanation helps users
+            understand what a strategy does before they commit to it.
+          </p>
+        </div>
+      </div>
+      <div class="education">
+        <figure class="image-panel">
+          <img src={img('stop-loss.png')} alt="Stop order form with an inline slippage warning" />
+        </figure>
+        <div class="education__text">
+          <p class="label">Design decision</p>
+          <h3 class="h2">Explain the consequence at the moment of choice.</h3>
+          <p class="body-l">
+            Rather than sending users to a separate glossary, the explanation sits next to the
+            decision — in this case, an inline warning at the exact point a stop order can
+            slip. The user can understand the risk without leaving the flow.
+          </p>
+          <p class="quote">The information has to appear where the decision happens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="08" label="Mobile" />
+        <div>
+          <h2 class="h2 section-head__title">
+            The same trading model. A different interaction strategy.
+          </h2>
+          <p class="body-l section-head__lead">
+            On mobile, the trading experience has to become more sequential. These three
+            screens show the product moving from monitoring an active trade to configuring an
+            order and checking account balance.
+          </p>
+        </div>
+      </div>
+      <ImageGrid
+        variant="mobile"
+        items={[
+          {
+            src: img('mobile-open-orders.png'),
+            alt: 'Mobile BTC/USD chart with open orders',
+            caption: '01 / Monitor — chart + open orders',
+          },
+          {
+            src: img('mobile-order-positions.png'),
+            alt: 'Mobile order form with positions below',
+            caption: '02 / Configure — order + positions',
+          },
+          {
+            src: img('mobile-balance.png'),
+            alt: 'Mobile order form with account balance below',
+            caption: '03 / Check context — balance',
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="09" label="Designing for failure" />
+        <div>
+          <h2 class="h2 section-head__title">
+            In financial products, the edge state is part of the product.
+          </h2>
+          <p class="body-l section-head__lead">
+            The happy path is easy to design. The difficult part is what happens when reality
+            changes.
+          </p>
+        </div>
+      </div>
+      <ImageSpecimen items={edgeCases} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="10" label="Review" />
+        <div>
+          <h2 class="h2 section-head__title">Before money moves, make the decision explicit.</h2>
+          <p class="body-l section-head__lead">
+            Preview separates configuration from commitment. The user gets a final opportunity
+            to verify what will happen before execution.
+          </p>
+        </div>
+      </div>
+      <div class="review">
+        <figure class="image-panel review__image">
+          <img src={img('review-order-form.png')} alt="Desktop order form with the Preview Order action" />
+        </figure>
+        <div class="review__text">
+          <p class="label">Review model</p>
+          <h3 class="h2">Configure → Review → Execute</h3>
+          <p class="body-l">
+            The review step consolidates the order's important consequences before the final
+            action: instrument, side, quantity, price, execution strategy, fees and warnings.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="11" label="Order lifecycle" />
+        <div>
+          <h2 class="h2 section-head__title">The trade doesn't end at Confirm.</h2>
+          <p class="body-l section-head__lead">
+            After submission, users need to understand what happened, what remains active and
+            what they can still do. An order can be open, partially filled, completed or
+            cancelled — the product needed a clear model for each.
+          </p>
+        </div>
+      </div>
+      <div class="lifecycle-detail">
+        <figure class="image-panel">
+          <img src={img('order-lifecycle-focus.png')} alt="Order management row showing an open order" />
+        </figure>
+        <div>
+          <CardGrid items={lifecycleStates} cols={2} />
+          <p class="body section-close">
+            The order-management experience uses the same visual language as order creation,
+            so users don't have to learn another system after submitting the trade.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="12" label="What changed" />
+        <div>
+          <h2 class="h2 section-head__title">From a conversion flow to a trading foundation.</h2>
+          <p class="body-l section-head__lead">
+            The project expanded the product from a single transaction pattern into a system
+            capable of supporting professional trading across discovery, execution and
+            management.
+          </p>
+        </div>
+      </div>
+      <CardGrid items={whatChanged} cols={4} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <SectionLabel number="13" label="Outcome" />
+        <div>
+          <h2 class="h2 section-head__title">A new foundation for trading at Bitcoin Suisse.</h2>
+          <p class="body-l section-head__lead">
+            Advanced Trading transformed the product from a simple conversion experience into
+            a foundation for professional trading. No quantitative metrics are included here —
+            they'll be added if the underlying product data becomes available.
+          </p>
+        </div>
+      </div>
+      <div class="outcome">
+        <div>
+          <h3 class="h3 outcome__title">What shipped</h3>
+          <ul class="small outcome__list">
+            <li>Dedicated market discovery</li>
+            <li>Market, Limit and Stop orders</li>
+            <li>TWAP, VWAP, POV and Smart Execution</li>
+            <li>Order management and execution states</li>
+            <li>Risk and validation states</li>
+            <li>Responsive trading experience</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3 outcome__title">What I would measure next</h3>
+          <ul class="small outcome__list">
+            <li>Advanced Trading adoption</li>
+            <li>Order completion and abandonment</li>
+            <li>Error / retry rate</li>
+            <li>Usage of advanced execution strategies</li>
+            <li>Mobile vs desktop trading activity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reflection">
+    <div class="container">
+      <SectionLabel number="14" label="Reflection" />
+      <h2 class="display reflection__title">
+        Complexity isn't the problem. Unstructured complexity is.
+      </h2>
+      <p class="body-l reflection__lead">
+        The goal isn't to make a professional tool look simple by removing information. It is
+        to make the decision structure simple: where users are, what they are deciding, what
+        happens next, what could go wrong, and what they can do about it.
+      </p>
+      <NextCaseStudy title="Markets" href="/work/markets" />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .coming-soon {
-    padding-block: var(--space-xl) var(--space-xxl);
+  .section {
+    padding-block: var(--space-xxl);
     border-top: var(--hairline) solid var(--color-border);
   }
 
-  .coming-soon p {
-    max-width: 56ch;
+  .section-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-head__title {
+    max-width: 26ch;
+    margin-bottom: var(--space-md);
+  }
+
+  .section-head__lead {
+    max-width: 60ch;
+  }
+
+  .section-quote,
+  .section-close {
+    margin-top: var(--space-lg);
+  }
+
+  .section-close {
+    max-width: 60ch;
+    color: var(--color-text-soft);
+  }
+
+  .reason-spacer {
+    margin-top: var(--space-md);
+  }
+
+  .image-full {
+    margin: 0;
+  }
+
+  .image-full img {
+    width: 100%;
+    border: var(--hairline) solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .image-full__caption {
+    margin-top: var(--space-sm);
+  }
+
+  .image-panel {
+    margin: 0;
+    background: var(--color-surface);
+    border: var(--hairline) solid var(--color-border);
+  }
+
+  .image-panel img {
+    width: 100%;
+  }
+
+  .education {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .education__text > * + * {
+    margin-top: var(--space-md);
+  }
+
+  .review {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .review__image img {
+    background: #101012;
+  }
+
+  .review__text > * + * {
+    margin-top: var(--space-md);
+  }
+
+  .lifecycle-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .outcome {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .outcome__title {
+    margin-bottom: var(--space-sm);
+  }
+
+  .outcome__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .reflection {
+    padding-block: var(--space-xxl) var(--space-xxxl);
+    border-top: var(--hairline) solid var(--color-border);
+  }
+
+  .reflection__title {
+    max-width: 20ch;
+    margin-block: var(--space-md) var(--space-lg);
+  }
+
+  .reflection__lead {
+    max-width: 60ch;
+  }
+
+  /* ---- MacBook frame (hero only) ---- */
+  .mac {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .mac__top {
+    background: #1a1a1c;
+    border: var(--hairline) solid #333338;
+    border-bottom: 0;
+    border-radius: 14px 14px 4px 4px;
+    padding: 10px 10px 0;
+  }
+
+  .mac__camera {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #343438;
+    margin: 0 auto 7px;
+  }
+
+  .mac__screen {
+    background: #050506;
+    border: var(--hairline) solid #242428;
+    border-radius: 5px 5px 0 0;
+    overflow: hidden;
+  }
+
+  .mac__screen img {
+    width: 100%;
+    display: block;
+  }
+
+  .mac__base {
+    height: 13px;
+    background: linear-gradient(#8b8b8f, #55565a);
+    border-radius: 0 0 14px 14px;
+    position: relative;
+  }
+
+  .mac__base::after {
+    content: '';
+    position: absolute;
+    left: 34%;
+    right: 34%;
+    top: 0;
+    height: 4px;
+    background: #68686c;
+    border-radius: 0 0 6px 6px;
+  }
+
+  @media (max-width: 900px) {
+    .section-head,
+    .education,
+    .review,
+    .lifecycle-detail,
+    .outcome {
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
   }
 </style>

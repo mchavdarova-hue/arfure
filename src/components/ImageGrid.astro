@@ -1,0 +1,74 @@
+---
+interface ImageItem {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  items: ImageItem[];
+  variant?: 'default' | 'mobile';
+}
+
+const { items, variant = 'default' } = Astro.props;
+---
+
+<div class={`grid grid--${variant}`} style={`--cols: ${items.length}`}>
+  {
+    items.map((item) => (
+      <figure class="grid__panel">
+        <img src={item.src} alt={item.alt} loading="lazy" />
+        {item.caption && <figcaption class="small grid__caption">{item.caption}</figcaption>}
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: var(--space-md);
+  }
+
+  .grid__panel {
+    margin: 0;
+    background: var(--color-surface);
+    border: var(--hairline) solid var(--color-border);
+  }
+
+  .grid__panel img {
+    width: 100%;
+  }
+
+  .grid--mobile .grid__panel img {
+    height: 640px;
+    object-fit: contain;
+    background: #09090a;
+  }
+
+  .grid__caption {
+    padding: var(--space-sm) var(--space-md);
+    border-top: var(--hairline) solid var(--color-border);
+  }
+
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .grid--mobile {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--mobile .grid__panel img {
+      height: 420px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid--mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
