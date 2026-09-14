@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arfure — Portfolio</title>
+  <!-- TODO: replace with a one-line description of who you are / what you do -->
+  <meta name="description" content="Portfolio of Arfure — designer and developer." />
+  <link rel="stylesheet" href="design-system/tokens/styles.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <!-- TODO: replace "Arfure" with your name or brand -->
+      <a class="logo" href="#top">Arf<span class="logo__accent">u</span>re</a>
+      <nav class="nav">
+        <ul class="nav__links arf-body-m">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <span class="overline arf-overline">Portfolio</span>
+        <!-- TODO: replace with your own headline -->
+        <h1 class="hero__title arf-display-m">Building thoughtful, precise digital products.</h1>
+        <!-- TODO: replace with a short intro (role, focus areas) -->
+        <p class="hero__subtitle arf-body-l">
+          I'm Arfure — a designer and developer who cares about the details. This is a
+          selection of recent work, a bit about how I work, and how to reach me.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">View work</a>
+          <a class="btn btn--secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="overline arf-overline">Selected work</span>
+          <h2 class="arf-h2">Recent projects</h2>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Filter projects by category">
+          <button class="chip" data-filter="all" aria-pressed="true" type="button">All</button>
+          <button class="chip" data-filter="design" aria-pressed="false" type="button">Design</button>
+          <button class="chip" data-filter="code" aria-pressed="false" type="button">Code</button>
+        </div>
+
+        <!-- TODO: replace these three cards with your real projects
+             (title, description, tags, and link href). Add/remove cards freely —
+             just keep data-tags matching one or more of: design, code -->
+        <div class="grid">
+          <article class="card" data-tags="design,code">
+            <h3 class="card__title arf-h3">Project One</h3>
+            <p class="card__desc arf-body-m">
+              A short description of the problem, your role, and the outcome. One or two
+              sentences is enough.
+            </p>
+            <div class="card__tags">
+              <span class="badge">Product design</span>
+              <span class="badge">Front-end</span>
+            </div>
+            <a class="card__link arf-body-s" href="#" target="_blank" rel="noopener">
+              View project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </article>
+
+          <article class="card" data-tags="code">
+            <h3 class="card__title arf-h3">Project Two</h3>
+            <p class="card__desc arf-body-m">
+              A short description of the problem, your role, and the outcome. One or two
+              sentences is enough.
+            </p>
+            <div class="card__tags">
+              <span class="badge">Web app</span>
+              <span class="badge">API</span>
+            </div>
+            <a class="card__link arf-body-s" href="#" target="_blank" rel="noopener">
+              View project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </article>
+
+          <article class="card" data-tags="design">
+            <h3 class="card__title arf-h3">Project Three</h3>
+            <p class="card__desc arf-body-m">
+              A short description of the problem, your role, and the outcome. One or two
+              sentences is enough.
+            </p>
+            <div class="card__tags">
+              <span class="badge">Brand</span>
+              <span class="badge">UI design</span>
+            </div>
+            <a class="card__link arf-body-s" href="#" target="_blank" rel="noopener">
+              View project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="overline arf-overline">About</span>
+          <h2 class="arf-h2">A bit about me</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__bio">
+            <!-- TODO: replace with your real bio (2-4 short paragraphs) -->
+            <p class="arf-body-l">
+              I'm a designer and developer focused on building products that feel precise
+              and considered. I've worked across brand, product design and front-end
+              engineering, usually landing wherever design and code meet.
+            </p>
+            <p class="arf-body-m">
+              Outside of client work, I care about accessible, well-typeset interfaces and
+              small, well-made things. Replace this paragraph with your own background,
+              experience, and what you're looking for next.
+            </p>
+
+            <!-- TODO: replace with your real skills -->
+            <div class="skills">
+              <span class="badge">Design systems</span>
+              <span class="badge">Front-end</span>
+              <span class="badge">TypeScript</span>
+              <span class="badge">Figma</span>
+              <span class="badge">Accessibility</span>
+            </div>
+          </div>
+
+          <!-- TODO: replace with your real numbers -->
+          <div class="stats">
+            <div>
+              <p class="stat__value arf-display-m">5+</p>
+              <p class="stat__label arf-body-s">Years of experience</p>
+            </div>
+            <div>
+              <p class="stat__value arf-display-m">20+</p>
+              <p class="stat__label arf-body-s">Projects shipped</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="overline arf-overline">Contact</span>
+          <h2 class="arf-h2">Get in touch</h2>
+        </div>
+
+        <div class="contact__card">
+          <!-- TODO: replace with your own message -->
+          <p class="arf-body-l">
+            Have a project in mind, or just want to say hello? I'd like to hear from you.
+          </p>
+
+          <div class="contact__links">
+            <!-- TODO: replace with your real email address -->
+            <a class="btn btn--primary" href="mailto:hello@example.com">
+              Email me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            </a>
+            <!-- TODO: replace with your real GitHub URL -->
+            <a class="btn btn--secondary" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <!-- TODO: replace with your real LinkedIn URL -->
+            <a class="btn btn--secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner arf-body-s">
+      <!-- TODO: replace "Arfure" with your name -->
+      <span>&copy; <span data-year>2026</span> Arfure. All rights reserved.</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
