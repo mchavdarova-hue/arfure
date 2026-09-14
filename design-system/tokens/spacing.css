@@ -1,0 +1,35 @@
+/* ============================================================
+   Arfure — Spacing & Radius (px aliases)
+   ------------------------------------------------------------
+   fig-tokens.css ships the raw scale as UNITLESS floats
+   (e.g. --spacing-400: 16). These aliases expose ready-to-use
+   px values so components can write `gap: var(--space-md)`.
+   ============================================================ */
+
+:root {
+  /* ---- Spacing scale (4-based) ---- */
+  --space-xxs: 4px;   /* --spacing-100 */
+  --space-xs:  8px;   /* --spacing-200 */
+  --space-sm:  12px;  /* --spacing-300 */
+  --space-ms:  16px;  /* --spacing-400 */
+  --space-md:  24px;  /* --spacing-500 */
+  --space-lg:  32px;  /* --spacing-600 */
+  --space-xl:  48px;  /* --spacing-700 */
+  --space-xxl: 64px;  /* --spacing-800 */
+
+  /* ---- Corner radius ---- */
+  --radius-none: 0px;     /* --border-radius-100 */
+  --radius-xs:   4px;     /* sm chips, tags */
+  --radius-md:   8px;     /* buttons, inputs, small cards */
+  --radius-lg:   12px;    /* cards, sheets */
+  --radius-xl:   16px;    /* large cards, modals */
+  --radius-full: 999px;   /* pills, avatars, toggles */
+
+  /* ---- Control heights ---- */
+  --control-h-sm: 32px;
+  --control-h-md: 40px;
+  --control-h-lg: 48px;
+
+  /* ---- Hairline border ---- */
+  --hairline: 1px;
+}

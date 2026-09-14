@@ -1,0 +1,13 @@
+/* ============================================================
+   Arfure — Elevation / shadow scale
+   Soft, low-spread shadows + a 1px hairline. Used sparingly;
+   in dark mode surfaces are separated mostly by fill, not shadow.
+   ============================================================ */
+
+:root {
+  --elevation-none: inset 0 0 0 1px var(--border-divider);
+  --elevation-sm: 0px 2px 4px 0px rgba(0,0,0,0.16), 0px 0px 1px 0px rgba(0,0,0,0.18);   /* navbars, sticky headers */
+  --elevation-md: 0px 4px 8px 0px rgba(0,0,0,0.16), 0px 0px 1px 0px rgba(0,0,0,0.16);   /* cards, dropdowns */
+  --elevation-lg: 0px 8px 16px 0px rgba(0,0,0,0.16), 0px 0px 1px 0px rgba(0,0,0,0.14);  /* popovers, menus */
+  --elevation-xl: 0px 24px 48px 0px rgba(0,0,0,0.20), 0px 0px 1px 0px rgba(0,0,0,0.12); /* modals, drawers, sheets */
+}

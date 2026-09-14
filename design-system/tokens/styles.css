@@ -1,0 +1,11 @@
+/* ============================================================
+   Arfure Design System — global entry point
+   Consumers link THIS one file.
+   Order matters: fonts → primitive/semantic tokens → typography → spacing → elevation.
+   ============================================================ */
+
+@import './fonts.css';
+@import './colors.css';      /* colors (light + dark), raw spacing/radius scale */
+@import './typography.css';
+@import './spacing.css';
+@import './elevation.css';
