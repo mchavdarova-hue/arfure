@@ -116,7 +116,8 @@ Reuse the existing classes from `styles.css`; only add new CSS if no existing bl
     Bitcoin Suisse's ultra-high-net-worth clients often hit the cap, so they placed orders through their
     relationship manager (RM). Options trading had recently launched, but only through RMs. Advanced
     Trading is meant to hold derivatives in the future. Evidence: Trade Desk feedback, client requests via
-    RMs, and a business decision.
+    RMs, and a business decision. Business drivers she confirmed: Trade Desk overload (manual orders),
+    platform modernization (looked dated next to other platforms), and attracting active traders.
   - When she started, the business decided trading gets its own main-menu item and advanced trading fully
     replaces the simple trade flow. She redesigned the whole product layout: simple trading on the other
     pages (like Kraken and Coinbase), Advanced Trading as a separate menu item, and a left navigation with
