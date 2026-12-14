@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advanced Trading case study — Magdalena Linkova, Product Designer</title>
+<meta name="description" content="Case study by Magdalena Linkova, UX/UI designer. Advanced Trading for Bitcoin Suisse Online: why ultra-high-net-worth clients traded around the platform, how trading got a new place in the product layout, and the full trade flow on desktop and mobile." />
+<meta name="author" content="Magdalena Linkova" />
+<!-- Social sharing. Replace the image path with the full URL once the page is online, e.g. https://yoursite.com/advanced-trading/assets/images/hero-mockup.png -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Advanced Trading — Magdalena Linkova" />
+<meta property="og:description" content="Redesigning Bitcoin Suisse Online so its largest clients could trade on the platform instead of through their relationship manager." />
+<meta property="og:image" content="assets/images/hero-mockup.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Case study sections">
+    <div class="wrap">
+        <a class="nav-logo" href="../">Magdalena Linkova</a>
+        <ul class="nav-links">
+            <li><a href="#shift">Problem</a></li>
+            <li><a href="#layout">Layout</a></li>
+            <li><a href="#how">How I worked</a></li>
+            <li><a href="#states">Errors</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main id="main">
+
+<!-- Hero -->
+<header class="hero">
+    <div class="wrap">
+        <p class="kicker">Case study · Advanced Trading</p>
+        <h1>From trading around the platform to trading on it.</h1>
+        <p class="hero-lede">Our largest clients placed big orders through their relationship manager, because the platform couldn&rsquo;t handle them. As the only UX designer, I redesigned the layout of Bitcoin Suisse Online around trading and designed the full trade flow, on desktop and mobile.</p>
+        <div class="meta-row meta-row--4">
+            <div class="meta-item">
+                <p class="label">Role</p>
+                <p class="value">Sole UX/UI Designer</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Worked with</p>
+                <p class="value">PO, stakeholders, BFF and FE devs, QA, compliance</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Timeline</p>
+                <p class="value">Feb–Sep 2026, with a pause</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Platform</p>
+                <p class="value">Web and mobile</p>
+            </div>
+        </div>
+
+        <div class="glance">
+            <div>
+                <h2>Problem</h2>
+                <p>Our largest clients hit the order-size cap, so they traded through their relationship manager instead.</p>
+            </div>
+            <div>
+                <h2>What I did</h2>
+                <p>Redesigned the product layout around trading, then designed the full life of a trade.</p>
+            </div>
+            <div>
+                <h2>How I worked</h2>
+                <p>Settled open questions with the business. Tested with traders and relationship managers.</p>
+            </div>
+            <div>
+                <h2>Where it is now</h2>
+                <p>Live since September 2026. Built to add derivatives later.</p>
+            </div>
+        </div>
+
+        <figure class="hero-mockup">
+            <img src="assets/images/hero-mockup.png" alt="Advanced Trading on a laptop: price chart for BTC/USD, an order form set to a Market buy with Smart Execution, and an Orders and Positions table below." />
+        </figure>
+    </div>
+</header>
+
+<!-- 01 / Starting point -->
+<section class="section" id="shift">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">01</span> / Starting point</p>
+            <div>
+                <h2>The platform wasn&rsquo;t built for how our biggest clients trade.</h2>
+                <p class="lede">Bitcoin Suisse serves ultra-high-net-worth clients. The simple trade flow already had Market, Limit and Stop orders, but it capped how much could be traded in one order. For our clients, that cap was often a blocker.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="before-after">
+                <figure>
+                    <p class="tag">Before</p>
+                    <div class="frame frame--cover"><a class="zoom" href="assets/images/before-state.png" target="_blank" rel="noopener"><img src="assets/images/before-state.png" alt="Before: the old simple trade modal over the Portfolio page, with From and To currency fields, an Instant Execution selector, a How trading works link and a Review Order button. On the left, the navigation with icons and labels." /></a></div>
+                    <figcaption><strong>Simple trade</strong>: a From/To modal on top of Portfolio, with a cap on order size.</figcaption>
+                </figure>
+                <figure>
+                    <p class="tag">After</p>
+                    <div class="frame"><a class="zoom" href="assets/images/after-state.png" target="_blank" rel="noopener"><img src="assets/images/after-state.png" alt="After: the Advanced Trading page with chart, market data, order form and orders table." /></a></div>
+                    <figcaption><strong>A trading page</strong>: chart, order form and orders, with the navigation in its compact view.</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="grid-2col grid-2col--compact">
+                <div>
+                    <p class="card-num">01</p>
+                    <h3>Clients</h3>
+                    <p>Their orders were bigger than the platform allowed, so they asked their relationship manager to place them instead of trading themselves.</p>
+                </div>
+                <div>
+                    <p class="card-num">02</p>
+                    <h3>Relationship managers and the Trade Desk</h3>
+                    <p>They placed by hand the orders that the platform could have taken.</p>
+                </div>
+                <div>
+                    <p class="card-num">03</p>
+                    <h3>Derivatives</h3>
+                    <p>Bitcoin Suisse had just launched options trading, but only through relationship managers. The platform had no place for it.</p>
+                </div>
+                <div>
+                    <p class="card-num">04</p>
+                    <h3>How we knew</h3>
+                    <p>Feedback from the Trade Desk, client requests that came in through relationship managers, and a business decision to make trading a core part of the platform.</p>
+                </div>
+            </div>
+        </div>
+        <blockquote class="quote quote--after-grid">
+            <p><span class="s">Big orders went to a person.</span> <span class="s">The goal: bring them to the platform.</span></p>
+        </blockquote>
+    </div>
+</section>
+
+<!-- 02 / The turn -->
+<section class="section" id="layout">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">02</span> / The turn</p>
+            <div>
+                <h2>One new feature became a new product layout.</h2>
+                <p class="lede">When I started, the business decided that advanced trading would fully replace the simple trade flow, and that the Trade item in the main menu would open a full trading page instead of the simple modal. Trading was no longer a dialog. It needed a home, and every other page had to work with it.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="decision side-copy">
+                <p class="label">Decision <span class="num">01</span> · Where trading lives</p>
+                <h3>Simple trading where clients look. Advanced trading where they work.</h3>
+                <dl class="pdw">
+                    <div><dt>Problem</dt><dd>Most clients want to buy or sell the asset they&rsquo;re looking at. Active traders want a chart, the order book and every order type in one place. One page couldn&rsquo;t serve both.</dd></div>
+                    <div><dt>Decision</dt><dd>A simple trade option on the other pages of the product, and Advanced Trading as its own item in the menu.</dd></div>
+                    <div><dt>Why</dt><dd>This is the pattern Kraken and Coinbase use, so it&rsquo;s familiar to clients who trade elsewhere. Clients can trade without leaving what they&rsquo;re looking at, and traders get a full screen.</dd></div>
+                </dl>
+            </div>
+            <div class="decision side-copy">
+                <p class="label">Decision <span class="num">02</span> · Navigation</p>
+                <h3>A left navigation that can step aside.</h3>
+                <dl class="pdw">
+                    <div><dt>Problem</dt><dd>A trading screen needs room for the chart, the order book and the order form. Other clients need clear labels to find their way.</dd></div>
+                    <div><dt>Decision</dt><dd>I introduced a left navigation with two views: expanded, with icons and labels, and compact, with icons only. You can see both in the before and after above.</dd></div>
+                    <div><dt>Why</dt><dd>Clients who want guidance keep the labels. Traders give the space to the market.</dd></div>
+                </dl>
+            </div>
+        </div>
+        <blockquote class="quote">
+            <p><span class="s">Before the order form,</span> <span class="s">I had to decide where trading lives.</span></p>
+        </blockquote>
+    </div>
+</section>
+
+<!-- 03 / What made it hard -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">03</span> / What made it hard</p>
+            <div>
+                <h2>Professional depth, without the friction.</h2>
+                <p class="lede">The hard part was deciding what the client needs to see, when, and what can stay out of the main path. Every new trading feature added more choices, more states and more ways to fail.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="grid-2col">
+                <div>
+                    <p class="card-num">01</p>
+                    <h3>Depth</h3>
+                    <p>Market, Limit and Stop change what the order is. Smart Execution, TWAP, VWAP and POV change how it gets executed. Both had to fit in one form.</p>
+                </div>
+                <div>
+                    <p class="card-num">02</p>
+                    <h3>Clarity</h3>
+                    <p>The form had to explain what each choice does, without making the client learn every trading term first.</p>
+                </div>
+                <div>
+                    <p class="card-num">03</p>
+                    <h3>Risk</h3>
+                    <p>An order can look fine and still fail: the amount is below the minimum, a minimum fee applies, or the client&rsquo;s account can&rsquo;t receive the result.</p>
+                </div>
+                <div>
+                    <p class="card-num">04</p>
+                    <h3>Real account setups</h3>
+                    <p>A client can hold more than one account in the same currency, so the order has to say which account pays and which one receives.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 04 / How I worked -->
+<section class="section" id="how">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">04</span> / How I worked</p>
+            <div>
+                <h2>Open questions became decisions before they became screens.</h2>
+                <p class="lede">Trading rules are business decisions, not design preferences, so each open question needed an answer from the business rather than a guess from me.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="work-list">
+                <div>
+                    <h3>Questions on the canvas</h3>
+                    <p>I kept open questions as notes next to the screens they affected in Figma, so everyone could see exactly which part of the design was waiting on an answer.</p>
+                </div>
+                <div>
+                    <h3>A final decisions document</h3>
+                    <p>We resolved them with the business in one document covering instrument types, order entry, orders and balances, order details, chart and order book, and how order types differ from execution strategies. I then checked every note on the canvas against it.</p>
+                </div>
+                <div>
+                    <h3>Scope in phases</h3>
+                    <p>The project was frozen until July, then restarted. The first release, now live, covers Market, Limit and Stop. Advanced strategies (TWAP, VWAP and POV) come in a later phase, and the form already has an Advanced tab waiting for them.</p>
+                </div>
+                <div>
+                    <h3>Saying no to a costly chart</h3>
+                    <p>We dropped the TradingView chart, especially its white-label version, because it was too expensive.</p>
+                </div>
+                <div>
+                    <h3>Testing without clients</h3>
+                    <p>I had no access to clients, so I tested with the people closest to them: traders on the Trade Desk, who handle client orders every day, and relationship managers, who hear clients&rsquo; questions. They brought edge cases from real client setups, such as clients with several accounts in the same currency. The design now asks clearly which account pays and which one receives.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 05 / The journey -->
+<section class="section" id="journey">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">05</span> / The journey</p>
+            <div>
+                <h2>I designed the life of a trade first.</h2>
+                <p class="lede">Instead of designing separate screens, I mapped the steps a trade goes through and designed each screen for its step.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="steps">
+                <div><h4>Discover</h4><p class="step-num">01</p><p class="step-desc">Find the right market</p></div>
+                <div><h4>Configure</h4><p class="step-num">02</p><p class="step-desc">Choose what and how to trade</p></div>
+                <div><h4>Review</h4><p class="step-num">03</p><p class="step-desc">Check the order</p></div>
+                <div><h4>Execute</h4><p class="step-num">04</p><p class="step-desc">Send the trade</p></div>
+                <div><h4>Monitor</h4><p class="step-num">05</p><p class="step-desc">Follow how it fills</p></div>
+                <div><h4>Manage</h4><p class="step-num">06</p><p class="step-desc">Edit, cancel,&nbsp;review</p></div>
+            </div>
+        </div>
+        <p class="lede after-steps">Every feature had to answer two questions: <strong>which step does this belong to?</strong> and <strong>what does the client need at that moment?</strong></p>
+    </div>
+</section>
+
+<!-- 06 / Market discovery -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">06</span> / Market discovery</p>
+            <div>
+                <h2>Trading starts before the order form.</h2>
+                <p class="lede">An empty order form is a bad starting point. The market list became the way in: search all instruments, compare price, movement and volume, then trade without leaving the page.</p>
+            </div>
+        </div>
+        <div class="showcase">
+            <a class="zoom" href="assets/images/market-discovery.png" target="_blank" rel="noopener"><img src="assets/images/market-discovery.png" alt="Market list opened from the instrument picker: search field, filters (Hot, New, Gainers, Losers, Categories, Ecosystems) and rows with price, 24h change and volume, next to the order form." /></a>
+            <p class="showcase-caption">Search, filter, compare, select, trade.</p>
+        </div>
+        <div class="body-copy">
+            <div class="grid-2col grid-2col--compact">
+                <div>
+                    <p class="card-num">01</p>
+                    <h3>Search everything</h3>
+                    <p>Clients search across all instruments instead of needing to know which category an asset sits in.</p>
+                </div>
+                <div>
+                    <p class="card-num">02</p>
+                    <h3>Filter the market</h3>
+                    <p>Hot, New, Gainers, Losers, Categories and Ecosystems support different ways of narrowing down.</p>
+                </div>
+                <div>
+                    <p class="card-num">03</p>
+                    <h3>Show what matters for a decision</h3>
+                    <p>Price, 24h change and volume are visible before the client opens an&nbsp;order.</p>
+                </div>
+                <div>
+                    <p class="card-num">04</p>
+                    <h3>Stay on the page</h3>
+                    <p>Picking an instrument updates the chart and order form in place instead of opening a separate market page.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 07 / Order form + progressive complexity -->
+<section class="section" id="complexity">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">07</span> / Order form</p>
+            <div>
+                <h2>One form. Complexity only when it&rsquo;s needed.</h2>
+                <p class="lede">I didn&rsquo;t design a different form for each order type. The layout stays the same and only the fields change, based on what the client picked. Deciding when each extra field should appear took most of my time.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="order-form-layout">
+                <figure class="order-form-shot">
+                    <a class="zoom" href="assets/images/order-architecture.png" target="_blank" rel="noopener">
+                        <div class="crop crop--order-form">
+                            <img src="assets/images/order-architecture.png" alt="Order form close-up: Buy/Sell toggle, order type tabs (Market, Limit, Stop, Advanced), execution strategy (RFQ/Instant or Smart Execution), market price, quantity and total, a percentage slider, available balance, a routing note, the fee and a Preview Order button." />
+                        </div>
+                    </a>
+                </figure>
+                <div class="arch-list">
+                    <div>
+                        <h4><span class="num">1.</span> Buy or sell</h4>
+                        <p>The first choice, always at the top.</p>
+                    </div>
+                    <div>
+                        <h4><span class="num">2.</span> Order type</h4>
+                        <p>Market, Limit, Stop or Advanced. This decides which fields appear below.</p>
+                    </div>
+                    <div>
+                        <h4><span class="num">3.</span> Execution strategy</h4>
+                        <p>RFQ / Instant or Smart Execution. TWAP, VWAP and POV will sit under Advanced in a later phase.</p>
+                    </div>
+                    <div>
+                        <h4><span class="num">4.</span> Amount</h4>
+                        <p>Quantity and total stay linked, and the slider sets a share of the available balance.</p>
+                    </div>
+                    <div>
+                        <h4><span class="num">5.</span> What to know before sending</h4>
+                        <p>Available balance, the fee, and a note about how the order is routed, for example that Smart Execution has no price guarantee.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <div>
+                    <p class="phase">First release</p>
+                    <h4>Market</h4>
+                    <p>Only side, amount and the current market price. No price&nbsp;to&nbsp;set.</p>
+                </div>
+                <div>
+                    <p class="phase">First release</p>
+                    <h4>Limit</h4>
+                    <p>A price field appears only when the client picks Limit.</p>
+                </div>
+                <div>
+                    <p class="phase">First release</p>
+                    <h4>Stop</h4>
+                    <p>The trigger price appears only for Stop orders, not on every order.</p>
+                </div>
+                <div>
+                    <p class="phase">Later phase</p>
+                    <h4>Advanced</h4>
+                    <p>TWAP, VWAP and POV live in their own tab, so they don&rsquo;t crowd the basic path.</p>
+                </div>
+            </div>
+            <blockquote class="quote quote--after-grid">
+                <p><span class="s">More capability.</span> <span class="s">A clearer way to trade.</span></p>
+            </blockquote>
+        </div>
+    </div>
+</section>
+
+<!-- 08 / Explaining trading terms -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">08</span> / Trading terms</p>
+            <div>
+                <h2>Some trading terms need an explanation, not just a label.</h2>
+                <p class="lede">Terms like TWAP or Stop mean nothing to many clients. I put a short explanation next to the choice, so nobody has to leave the order to look it up.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame dual-shot">
+                    <a class="zoom" href="assets/images/instant-execution.png" target="_blank" rel="noopener"><img src="assets/images/instant-execution.png" alt="Order form with a link at the bottom: Order types and execution strategies." /></a>
+                    <a class="zoom" href="assets/images/select-order-type.png" target="_blank" rel="noopener"><img src="assets/images/select-order-type.png" alt="Panel titled Order types and execution strategies, with one card each for Market, Limit, Stop, TWAP and VWAP, each with a short explanation." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">Design decision</p>
+                    <h3>Explain what a choice does at the moment of choosing.</h3>
+                    <p>A link under the form opens a panel with a plain explanation of each order type and strategy. The help lives next to the decision, not in a separate help page.</p>
+                    <blockquote class="quote quote--small">
+                        <p>Help belongs where the decision happens.</p>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 09 / Designing for failure -->
+<section class="section" id="states">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">09</span> / Error states</p>
+            <div>
+                <h2>In financial products, the edge case is part of the product.</h2>
+                <p class="lede">Some orders look fine but can&rsquo;t or shouldn&rsquo;t go through as they are. Each of these cases stops the order early, says why in plain words, and shows what to do next.</p>
+            </div>
+        </div>
+        <div class="states-shot">
+            <a class="zoom" href="assets/images/failure-states.png" target="_blank" rel="noopener"><div class="crop crop--error-states"><img src="assets/images/failure-states.png" alt="Three order forms. Left: quantity field in red with the message Minimum order size is 0.0001 BTC. Middle: a note that the trade is subject to a minimum trading fee. Right: an error that the client's USD account is set up for transfers only, with a Switch to ETH/USDC button." /></div></a>
+        </div>
+        <div class="states-captions">
+            <div>
+                <h3>Amount too small</h3>
+                <p>The field turns red and the minimum (0.0001 BTC) is shown right under it. Preview stays disabled until the amount is valid.</p>
+            </div>
+            <div>
+                <h3>Minimum fee applies</h3>
+                <p>A small trade can still go ahead, but a note says the minimum fee applies before the client opens the preview, so the cost is part of the decision.</p>
+            </div>
+            <div>
+                <h3>Account can&rsquo;t receive the trade</h3>
+                <p>The client&rsquo;s USD account is for transfers only. Instead of a dead end, the form explains why and offers a one-click switch to ETH/USDC, a pair they can trade.</p>
+            </div>
+        </div>
+        <blockquote class="quote">
+            <p><span class="s">Stop the order early.</span> <span class="s">Say why.</span> <span class="s">Offer the next step.</span></p>
+        </blockquote>
+    </div>
+</section>
+
+<!-- 10 / Review -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">10</span> / Review</p>
+            <div>
+                <h2>Before money moves, make the decision explicit.</h2>
+                <p class="lede">The form answers &ldquo;what am I setting up?&rdquo; The preview answers &ldquo;what exactly am I about to send?&rdquo;</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame">
+                    <a class="zoom" href="assets/images/preview-order.png" target="_blank" rel="noopener"><img src="assets/images/preview-order.png" alt="Preview Order screen for a Stop sell of 0.24571 BTC against USDC, listing instrument, side, order type, expiry, amount, from account, to account and indicative commission, with a checkbox to skip the preview in future and Edit Trade and Confirm buttons." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">Review model</p>
+                    <h3>Set up, check, confirm</h3>
+                    <p>The preview repeats the order in one sentence at the top, then lists every detail that affects the outcome.</p>
+                    <div class="review-rows">
+                        <div class="row"><strong>Instrument and side</strong><span>what is traded, buy or sell</span></div>
+                        <div class="row"><strong>Order type and expiry</strong><span>how and until when it can execute</span></div>
+                        <div class="row"><strong>Amount</strong><span>exactly what will be sent</span></div>
+                        <div class="row"><strong>From and to account</strong><span>which account pays and which receives</span></div>
+                        <div class="row"><strong>Indicative commission</strong><span>the cost, before confirming</span></div>
+                    </div>
+                    <div class="note">
+                        <h4>Trade-off: skipping the preview</h4>
+                        <p>Frequent traders asked for fewer clicks, and the business agreed. The option is unticked by default, so every client sees the preview until they choose to skip it, and they can turn it back on in Settings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 11 / After the trade -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">11</span> / After the trade</p>
+            <div>
+                <h2>The trade doesn&rsquo;t end at Confirm.</h2>
+                <p class="lede">A Limit order can wait for hours. A Smart Execution order can fill in parts. Clients need to see where each order stands and what they can still do with it.</p>
+            </div>
+        </div>
+        <div class="lifecycle-shots">
+            <figure>
+                <a class="zoom" href="assets/images/order-architecture.png" target="_blank" rel="noopener">
+                    <div class="crop crop--open-orders">
+                        <img src="assets/images/order-architecture.png" alt="Open Orders table: a BTC/CHF Smart Execution buy partially filled 0.5 of 2.0 BTC with a progress bar, and two open ETH/USD limit sells, each row with edit and cancel icons." />
+                    </div>
+                </a>
+                <figcaption>Open orders: progress bar for partial fills, edit and cancel on each row.</figcaption>
+            </figure>
+            <figure>
+                <a class="zoom" href="assets/images/order-lifecycle.png" target="_blank" rel="noopener"><img class="rounded" src="assets/images/order-lifecycle.png" alt="Order History table with a canceled BTC/CHF Smart Execution buy, a canceled ETH/USD limit sell and a closed ETH/USD limit sell." /></a>
+                <figcaption>Order history: finished orders, canceled or closed, with created and executed times.</figcaption>
+            </figure>
+        </div>
+        <div class="body-copy body-copy--tight">
+            <div class="feature-grid">
+                <div>
+                    <h4>Open</h4>
+                    <p>Waiting to execute, e.g. a Limit sell with 0.0 / 10.0 ETH filled.</p>
+                </div>
+                <div>
+                    <h4>Partially filled</h4>
+                    <p>Progress is visible: 0.5 / 2.0 BTC with a bar, on desktop and mobile.</p>
+                </div>
+                <div>
+                    <h4>Canceled or closed</h4>
+                    <p>Finished orders move to Order History with their final status.</p>
+                </div>
+                <div>
+                    <h4>Manage</h4>
+                    <p>Edit and cancel sit on each open order, so there&rsquo;s no extra screen to find.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 12 / Mobile -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">12</span> / Mobile</p>
+            <div>
+                <h2>Same trading logic. One step at a time.</h2>
+                <p class="lede">On a phone there&rsquo;s no room for chart, form and orders side by side. The same choices happen in the same order, but stacked and split into views.</p>
+            </div>
+        </div>
+        <div class="mobile-row">
+            <figure>
+                <a class="zoom" href="assets/images/markets-mobile-1.png" target="_blank" rel="noopener"><img src="assets/images/markets-mobile-1.png" alt="Mobile: BTC/USD chart with open orders below, one partially filled at 25% with a Cancel action, and Buy and Sell buttons." /></a>
+                <figcaption>Chart and open orders, with Buy and Sell always in reach.</figcaption>
+            </figure>
+            <figure>
+                <a class="zoom" href="assets/images/markets-mobile-2.png" target="_blank" rel="noopener"><img src="assets/images/markets-mobile-2.png" alt="Mobile: the order form with order type tabs, execution strategy, price, quantity and Preview Order button, followed by open orders." /></a>
+                <figcaption>The full order form in one column.</figcaption>
+            </figure>
+            <figure>
+                <a class="zoom" href="assets/images/markets-mobile-3.png" target="_blank" rel="noopener"><img src="assets/images/markets-mobile-3.png" alt="Mobile: the Balance tab listing the client's assets for the selected pair and other assets." /></a>
+                <figcaption>Balances, so the client knows what they can trade.</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- 13 / Outcome -->
+<section class="section" id="outcome">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">13</span> / Outcome</p>
+            <div>
+                <h2>A new foundation for trading at Bitcoin Suisse.</h2>
+                <p class="lede">Advanced Trading went live in September 2026 inside a new product layout, with Market, Limit and Stop orders, their error states, review and order management.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="outcome-grid">
+                <div>
+                    <p class="big">New layout</p>
+                    <p>The Trade menu item opens a full trading page, simple trading sits on the other pages, and the navigation has expanded and compact views.</p>
+                </div>
+                <div>
+                    <p class="big">3 order types</p>
+                    <p>Market, Limit and Stop on web and mobile, with RFQ / Instant and Smart Execution. TWAP, VWAP and POV are designed to follow.</p>
+                </div>
+                <div>
+                    <p class="big">Ready to grow</p>
+                    <p>Options trading still runs through relationship managers today. The layout was built to bring derivatives onto the platform later.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Reflection -->
+<footer class="footer">
+    <div class="wrap">
+        <p class="kicker">Reflection</p>
+        <h2><span class="s">Complexity isn&rsquo;t the problem.</span> <span class="s">Unstructured complexity is.</span></h2>
+        <p class="lede">The biggest decision on this project wasn&rsquo;t a screen. It was where trading should live in the product. A professional tool gets simpler when the client always knows where they are, what they&rsquo;re deciding, what could go wrong, and what to do about it.</p>
+        <p class="next"><a href="../security/">Next case study: Security</a></p>
+        <div class="contact">
+            <a href="mailto:mchavdarova@gmail.com">mchavdarova@gmail.com</a>
+            <a href="https://www.linkedin.com/in/mchavdarova/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

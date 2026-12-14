@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design System + AI case study — Magdalena Linkova, Product Designer</title>
+<meta name="description" content="Case study by Magdalena Linkova, UX/UI designer. From three contradicting design systems to one modern system that AI can read, use and respect. Figma, MCP, custom skills, VS Code Copilot." />
+<meta name="author" content="Magdalena Linkova" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Design System + AI — Magdalena Linkova" />
+<meta property="og:description" content="From three contradicting systems to one that AI reads and respects: 128 variables, light and dark mode, 85% accuracy." />
+<meta property="og:image" content="assets/images/ds-figma-variables.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Case study sections">
+    <div class="wrap">
+        <a class="nav-logo" href="../">Magdalena Linkova</a>
+        <ul class="nav-links">
+            <li><a href="#before">Before</a></li>
+            <li><a href="#system">The system</a></li>
+            <li><a href="#ai">AI</a></li>
+            <li><a href="#hardest">Hardest part</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main id="main">
+
+<!-- Hero -->
+<header class="hero">
+    <div class="wrap">
+        <p class="kicker">Case study · Design System + AI</p>
+        <h1>From three contradicting systems to one that AI can read and use.</h1>
+        <p class="hero-lede">In January 2025 I started rebuilding the Bitcoin Suisse design system from scratch: one source of truth with variables, light and dark mode, and clear naming. In 2026 I made it compatible with AI, so I can design directly from VS Code into Figma using the real components and tokens.</p>
+        <div class="meta-row">
+            <div class="meta-item">
+                <p class="label">Role</p>
+                <p class="value">Sole UX/UI Designer</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Part 1</p>
+                <p class="value">DS rebuild, from Jan 2025</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Part 2</p>
+                <p class="value">AI compatibility, 2026</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Status</p>
+                <p class="value">In use</p>
+            </div>
+        </div>
+
+        <div class="glance">
+            <div>
+                <h2>Problem</h2>
+                <p>Three separate design systems, sometimes contradicting each other. No variables, no light and dark mode. As a relatively new designer, I couldn&rsquo;t tell which one was true.</p>
+            </div>
+            <div>
+                <h2>Part 1</h2>
+                <p>One modern system: variables, semantic naming, light and dark mode, documented components.</p>
+            </div>
+            <div>
+                <h2>Part 2</h2>
+                <p>Made the system AI-compatible: Figma MCP, a 400-line custom skill, VS Code Copilot connected to the repo.</p>
+            </div>
+            <div>
+                <h2>Result</h2>
+                <p>AI creates designs that respect the system on about 85% of attempts. Components can be changed within its output.</p>
+            </div>
+        </div>
+
+        <figure class="hero-mockup">
+            <img class="media" src="assets/images/ds-figma-variables.png" alt="Figma variables panel for Design System BTCS: 3 collections (Alias 13, Brand 51, Mapped 64), groups for text, surface, icon and border, with Light and Dark columns showing semantic names like button-primary-hover pointing to color/red/600." />
+        </figure>
+    </div>
+</header>
+
+<!-- Part 1 -->
+
+<!-- 01 / Before -->
+<section class="section" id="before">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">01</span> / Before</p>
+            <div>
+                <h2>Three systems, and none of them agreed.</h2>
+                <p class="lede">When I joined, the product had three separate design systems. Colors were named by appearance, not by role. There were no variables and no dark mode. Components had scattered annotations instead of proper documentation.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="before-after">
+                <figure>
+                    <p class="tag">Old color palette</p>
+                    <div class="frame frame--light"><a class="zoom" href="assets/images/ds-old-palette.png" target="_blank" rel="noopener"><img src="assets/images/ds-old-palette.png" alt="Old Light Theme Palette: flat names like Primary Main, Grey 100, Background Default, with no dark mode equivalent." /></a></div>
+                    <figcaption>Flat names. No variables. No dark mode.</figcaption>
+                </figure>
+                <figure>
+                    <p class="tag">Old button documentation</p>
+                    <div class="frame frame--light"><a class="zoom" href="assets/images/ds-old-buttons.png" target="_blank" rel="noopener"><img src="assets/images/ds-old-buttons.png" alt="Old button variants page with pink annotation arrows pointing at individual states and scattered notes like Hover effect is grey 100, pressed is grey 50." /></a></div>
+                    <figcaption>Scattered annotations. Hard to find the truth.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 02 / One system -->
+<section class="section" id="system">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">02</span> / One system</p>
+            <div>
+                <h2>128 variables. Light and dark. One source of truth.</h2>
+                <p class="lede">I replaced the three systems with one. Every color has a semantic name, a light value and a dark value. Components are documented with all their states, sizes and best practices.</p>
+            </div>
+        </div>
+
+
+        <div class="body-copy">
+            <div class="before-after">
+                <figure>
+                    <p class="tag">Variables with light and dark values</p>
+                    <div class="frame"><a class="zoom" href="assets/images/ds-variables-close.png" target="_blank" rel="noopener"><img src="assets/images/ds-variables-close.png" alt="Variable list: button-primary maps to Red 500 in light and Red 500 in dark, button-primary-hover maps to Red 600 in both, surface-error maps to Error 100 in both, each with its hex value." /></a></div>
+                    <figcaption>Every variable has a name, a light value and a dark value.</figcaption>
+                </figure>
+                <figure>
+                    <p class="tag">Buttons with proper documentation</p>
+                    <div class="frame"><a class="zoom" href="assets/images/ds-buttons-annotated.png" target="_blank" rel="noopener"><img src="assets/images/ds-buttons-annotated.png" alt="Buttons and Text Links page with written annotations: all states (Default, Hover, Focus, Active, Disabled), all sizes (Large, Medium, Small), and best practices listed on the left." /></a></div>
+                    <figcaption>All states, all sizes, with written best practices.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Part 2 -->
+
+<!-- 03 / Making it work with AI -->
+<section class="section" id="ai">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">03</span> / AI</p>
+            <div>
+                <h2>A clean system is not enough. AI needs rules.</h2>
+                <p class="lede">Once the system was solid, I connected it to AI. But a well-organised Figma file alone doesn&rsquo;t stop an AI from inventing colors or picking the wrong component. It needs explicit rules.</p>
+            </div>
+        </div>
+
+        <div class="body-copy">
+            <div class="pipe">
+                <span class="pipe-box">Figma Design System</span>
+                <span class="pipe-arrow">&rarr;</span>
+                <span class="pipe-box">MCP Server</span>
+                <span class="pipe-arrow">&rarr;</span>
+                <span class="pipe-box">Custom Skill (400+ lines)</span>
+                <span class="pipe-arrow">&rarr;</span>
+                <span class="pipe-box">VS Code Copilot</span>
+                <span class="pipe-arrow">&rarr;</span>
+                <span class="pipe-box">Back to Figma</span>
+            </div>
+        </div>
+
+        <div class="body-copy">
+            <div class="grid-2col grid-2col--compact">
+                <div>
+                    <p class="card-num"><span class="num">01</span></p>
+                    <h3>Figma MCP</h3>
+                    <p>Connects Figma directly to AI tools: components, variables, layout rules and tokens are read in real time, not from screenshots.</p>
+                </div>
+                <div>
+                    <p class="card-num"><span class="num">02</span></p>
+                    <h3>A custom skill</h3>
+                    <p>A 400-line set of rules that tells the AI what it can and can&rsquo;t do. It locks the AI to one approved library and rejects everything else.</p>
+                </div>
+                <div>
+                    <p class="card-num"><span class="num">03</span></p>
+                    <h3>Connected to the repo</h3>
+                    <p>The Bitcoin Suisse code repository is connected through VS Code Copilot, so the AI knows which components exist in code, not just in Figma.</p>
+                </div>
+                <div>
+                    <p class="card-num"><span class="num">04</span></p>
+                    <h3>Design from VS Code</h3>
+                    <p>I prompt in VS Code and the design appears in Figma, using the real components and variables. No copy-pasting tokens.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="body-copy">
+            <p class="lede">The core rules from the skill:</p>
+            <pre class="code-block"><span class="rule-comment"># What the AI must follow</span>
+
+<span class="rule-key">Never</span> invent colors, fonts, spacing, or icons.
+
+<span class="rule-key">Single approved source:</span> use only Design System BTCS.
+Reject archived, deprecated, or similarly named libraries.
+
+<span class="rule-key">No-primitive-first rule:</span>
+If a design-system component exists, do not build from rectangles and text.
+
+<span class="rule-key">Variable-binding gate:</span>
+Bind tokens for fills, text color, strokes, corner radius, padding, gaps.
+Literal values only when no token exists — and log the exception.
+
+<span class="rule-key">Text-style gate:</span>
+Apply a DS text style to every text node.
+Do not create unstyled freeform text.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- 04 / The hardest part -->
+<section class="section" id="hardest">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">04</span> / The hardest part</p>
+            <div>
+                <h2>The font that AI couldn&rsquo;t load.</h2>
+                <p class="lede">The design system uses a licensed font (Suisse Int&rsquo;l) that isn&rsquo;t available in the Figma plugin sandbox. Every time the AI tried to apply a text style, it failed.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <ol class="timeline">
+                <li>
+                    <span class="timeline-dot timeline-dot--red"></span>
+                    <div>
+                        <h4>First attempt</h4>
+                        <p>AI applies the text style, then tries to set the text. Fails: the font isn&rsquo;t loaded.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="timeline-dot timeline-dot--red"></span>
+                    <div>
+                        <h4>Second attempt</h4>
+                        <p>AI loads Inter as a fallback and writes the text. Then applies the real text style. But the order matters: style first, then text = failure. Text first, then style = it works.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="timeline-dot"></span>
+                    <div>
+                        <h4>The fix</h4>
+                        <p>Set text content using a fallback font (Inter), then apply the real DS text style afterward. The rendering pipeline has broader font access than the plugin sandbox, so the final result shows the correct typeface.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="timeline-dot timeline-dot--green"></span>
+                    <div>
+                        <h4>Written into the skill</h4>
+                        <p>The rule is now permanent: always load the font, write the text, then bind the style. The AI doesn&rsquo;t repeat this mistake.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+        <blockquote class="quote">
+            <p>Every failure became a rule. The skill got better because the AI got it wrong first.</p>
+        </blockquote>
+    </div>
+</section>
+
+<!-- 05 / Outcome -->
+<section class="section" id="outcome">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">05</span> / Outcome</p>
+            <div>
+                <h2>A system that AI reads, uses and respects.</h2>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="outcome-grid">
+                <div>
+                    <p class="big">85%</p>
+                    <p>of AI-generated designs follow the system correctly. Components can be changed within the output.</p>
+                </div>
+                <div>
+                    <p class="big">128 variables</p>
+                    <p>Across 3 collections, with light and dark values, organised into 5 groups.</p>
+                </div>
+                <div>
+                    <p class="big">400+ lines</p>
+                    <p>of rules in the custom skill, built from real failures over several iterations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Reflection -->
+<footer class="footer">
+    <div class="wrap">
+        <p class="kicker">Reflection</p>
+        <h2><span class="s">A clean system is a force multiplier.</span> <span class="s">A messy one multiplies the mess.</span></h2>
+        <p class="lede">The biggest predictor of useful AI output is design system quality. The AI work only became possible because the foundation was right first.</p>
+        <p class="next"><a href="../advanced-trading/">Next case study: Advanced Trading</a></p>
+        <div class="contact">
+            <a href="mailto:mchavdarova@gmail.com">mchavdarova@gmail.com</a>
+            <a href="https://www.linkedin.com/in/mchavdarova/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Security case study — Magdalena Linkova, Product Designer</title>
+<meta name="description" content="Case study by Magdalena Linkova, UX/UI designer. Two live security features for Bitcoin Suisse Online: passkeys, and extra checks (EAS) before a new withdrawal account can be used." />
+<meta name="author" content="Magdalena Linkova" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Security: passkeys and EAS — Magdalena Linkova" />
+<meta property="og:description" content="Passkeys, and extra checks for new withdrawal accounts. Both live." />
+<meta property="og:image" content="assets/images/eas-bridge.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Case study sections">
+    <div class="wrap">
+        <a class="nav-logo" href="../">Magdalena Linkova</a>
+        <ul class="nav-links">
+            <li><a href="#eas">EAS</a></li>
+            <li><a href="#passkeys">Passkeys</a></li>
+            <li><a href="#how">How I worked</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main id="main">
+
+<!-- Hero -->
+<header class="hero">
+    <div class="wrap">
+        <p class="kicker">Case study · Security</p>
+        <h1>Passkeys, and extra checks for new withdrawal accounts.</h1>
+        <p class="hero-lede">Two security features for Bitcoin Suisse Online. Passkeys let clients confirm it's them with a fingerprint or face scan. EAS adds three security layers before a new withdrawal account can be used: an email code, an SMS code and a 24-hour lock.</p>
+        <div class="meta-row">
+            <div class="meta-item">
+                <p class="label">Role</p>
+                <p class="value">Sole UX/UI Designer</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Worked with</p>
+                <p class="value">PO, FE, BFF, stakeholders, compliance</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Status</p>
+                <p class="value">Both live</p>
+            </div>
+            <div class="meta-item">
+                <p class="label">Platform</p>
+                <p class="value">Web and mobile</p>
+            </div>
+        </div>
+
+        <div class="glance">
+            <div>
+                <h2>Problem</h2>
+                <p>Security is our first priority. Signing in and adding a withdrawal account both needed to meet modern security standards.</p>
+            </div>
+            <div>
+                <h2>What I did</h2>
+                <p>Designed passkeys as a new way to confirm it's you, and three new security layers for new withdrawal accounts, shown as one timeline.</p>
+            </div>
+            <div>
+                <h2>How I worked</h2>
+                <p>Turned security rules from compliance and the business into screens that explain each step.</p>
+            </div>
+            <div>
+                <h2>Result</h2>
+                <p>Both features are live. Stronger security that meets modern standards.</p>
+            </div>
+        </div>
+
+        <figure class="hero-mockup">
+            <img class="media" src="assets/images/eas-bridge.jpg" alt="Withdrawal Accounts page with status labels such as Expired, Unlock pending and SMS Confirmation Pending, and a Verify it's you window asking the client to confirm with a passkey." />
+        </figure>
+    </div>
+</header>
+
+<!-- 01 / The two features -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">01</span> / The two features</p>
+            <div>
+                <h2>Two features that work together.</h2>
+                <p class="lede">Passkeys protect who is using the account. EAS protects where the money goes. They meet when a client adds a new withdrawal account: first they confirm it's them with a passkey, then the new account goes through the EAS security layers.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="grid-2col grid-2col--compact">
+                <div>
+                    <p class="card-num"><span class="num">01</span></p>
+                    <h3>Passkeys</h3>
+                    <p>A fingerprint, face scan or security key instead of typing a 6-digit code. Faster, and it protects clients from fake login pages.</p>
+                </div>
+                <div>
+                    <p class="card-num"><span class="num">02</span></p>
+                    <h3>EAS (External Account Service)</h3>
+                    <p>Three new security layers before clients can send money to a new withdrawal account: an email code, an SMS code and a 24-hour lock.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 02 / EAS -->
+<section class="section" id="eas">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">02</span> / EAS</p>
+            <div>
+                <h2>Three new security layers, in one timeline.</h2>
+                <p class="lede">Adding a withdrawal account already asked for the account details and proof of ownership. We added three more layers: an email code, an SMS code and a 24-hour lock. All five steps are shown as one timeline, so the client always sees what&rsquo;s done and what&rsquo;s next.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="steps steps--5">
+                <div class="is-existing"><h4>Account details</h4><p class="step-num"><span class="num">1</span></p><p class="step-desc">Already in place</p></div>
+                <div class="is-existing"><h4>Proof of ownership</h4><p class="step-num"><span class="num">2</span></p><p class="step-desc">Already in place</p></div>
+                <div class="is-new"><h4>Email code</h4><p class="step-num"><span class="num">3</span></p><p class="step-desc">Confirm by email</p><p class="step-tag">New</p></div>
+                <div class="is-new"><h4>SMS code</h4><p class="step-num"><span class="num">4</span></p><p class="step-desc">Confirm by SMS</p><p class="step-tag">New</p></div>
+                <div class="is-new"><h4>24-hour lock</h4><p class="step-num"><span class="num">5</span></p><p class="step-desc">Wait before first use</p><p class="step-tag">New</p></div>
+            </div>
+            <div class="decision side-copy">
+                <p class="label">Decision <span class="num">01</span> · One timeline</p>
+                <h3>Show every step, every time.</h3>
+                <dl class="pdw">
+                    <div><dt>Problem</dt><dd>Three extra steps could make adding an account feel long and unclear.</dd></div>
+                    <div><dt>Decision</dt><dd>A progress list sits next to every step. It shows all five steps, marks the current one and keeps finished ones visible.</dd></div>
+                    <div><dt>Why</dt><dd>Clients always know how far they are and what&rsquo;s left, so the extra security feels manageable instead of endless.</dd></div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="showcase">
+            <div class="frame"><a class="zoom" href="assets/images/eas-email.jpg" target="_blank" rel="noopener"><div class="crop crop--eas-step"><img src="assets/images/eas-email.jpg" alt="Step 3 of 5, Confirm by email: six code boxes, Resend code, and the progress list with Email Confirmation highlighted." /></div></a></div>
+        </div>
+        <div class="decision side-copy">
+            <p class="label">New layer <span class="num">1</span> · Email</p>
+            <h3>A one-time code sent by email.</h3>
+            <p>The client enters a 6-digit code sent to their registered email. For security, the code expires after a few minutes. They can resend it, and the screen reminds them to check their spam folder.</p>
+        </div>
+        <div class="showcase">
+            <div class="frame"><a class="zoom" href="assets/images/eas-sms.jpg" target="_blank" rel="noopener"><div class="crop crop--eas-step"><img src="assets/images/eas-sms.jpg" alt="Step 4 of 5, Confirm by SMS: the masked phone number, six code boxes, Resend code, and the progress list with SMS Confirmation highlighted." /></div></a></div>
+        </div>
+        <div class="decision side-copy">
+            <p class="label">New layer <span class="num">2</span> · SMS</p>
+            <h3>A second code, sent to the phone on file.</h3>
+            <p>The number is shown partly hidden. It can&rsquo;t be changed inside this flow: if it&rsquo;s wrong, the client contacts their relationship manager. That way, someone with access to the account can&rsquo;t simply swap in their own phone.</p>
+        </div>
+        <div class="showcase">
+            <div class="frame"><a class="zoom" href="assets/images/eas-ready.jpg" target="_blank" rel="noopener"><div class="crop crop--eas-ready"><img src="assets/images/eas-ready.jpg" alt="Step 5 of 5, Account created, activating: all confirmations are done, a 24-hour hold, Ready to use Fri 17 Jul, 14:32, and the progress list with 24 Hour Lock highlighted." /></div></a></div>
+        </div>
+        <div class="decision side-copy">
+            <p class="label">New layer <span class="num">3</span> · 24-hour lock</p>
+            <h3>A 24-hour wait before first use.</h3>
+            <p>Once all confirmations are done, the new account is on hold for 24 hours before money can be sent to it. This gives the client time to notice if the account wasn&rsquo;t added by them.</p>
+        </div>
+
+        <div class="decision side-copy">
+            <p class="label">Decision <span class="num">02</span> · Ready time</p>
+            <h3>A date, not a countdown.</h3>
+            <dl class="pdw">
+                <div><dt>Problem</dt><dd>After all the checks, the new account still can&rsquo;t be used for 24 hours.</dd></div>
+                <div><dt>Decision</dt><dd>The last step shows the exact day and time it will be ready, and says we&rsquo;ll notify the client.</dd></div>
+                <div><dt>Why</dt><dd>A countdown makes people wait and check back. A date answers the real question: when can I use it?</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<!-- 03 / After the account is created -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">03</span> / After creation</p>
+            <div>
+                <h2>Clear status for every account.</h2>
+                <p class="lede">The Withdrawal Accounts list says in plain words where each account stands, for example "SMS Confirmation Pending", "Unlock pending – ready Fri 14:34" or "Proof of Ownership expires in 12 days".</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame">
+                    <a class="zoom" href="assets/images/eas-detail.jpg" target="_blank" rel="noopener"><img src="assets/images/eas-detail.jpg" alt="Account page for Bitcoin Ledger Wallet: network, address, a Create Withdrawal button and a list of past withdrawals." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">Account page</p>
+                    <h3>One page per account.</h3>
+                    <p>The network and address are at the top, with a button to make a withdrawal. Below is every withdrawal made from this account.</p>
+                </div>
+            </div>
+        </div>
+        <p class="lede after-steps">The same flow also works on mobile.</p>
+    </div>
+</section>
+
+<!-- 04 / Passkeys -->
+<section class="section" id="passkeys">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">04</span> / Passkeys</p>
+            <div>
+                <h2>A fingerprint instead of a 6-digit code.</h2>
+                <p class="lede">After the password, clients used to type a code from an authenticator app. A passkey does the same job with a fingerprint, face scan or security key. It&rsquo;s faster, and it only works on the real Bitcoin Suisse site, so fake login pages can&rsquo;t steal it.</p>
+            </div>
+        </div>
+
+        <!-- Decision 4: offered, not forced -->
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame">
+                    <a class="zoom" href="assets/images/passkey-upsell.png" target="_blank" rel="noopener"><img src="assets/images/passkey-upsell.png" alt="Enable Passkey 2FA window: use your face, fingerprint or security key instead of a 2FA code. Buttons: Continue and Maybe later." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">Decision <span class="num">03</span> · Passkeys</p>
+                    <h3>Offered, not forced.</h3>
+                    <dl class="pdw">
+                        <div><dt>Problem</dt><dd>Passkeys are new for many clients, and a new habit can&rsquo;t be forced.</dd></div>
+                        <div><dt>Decision</dt><dd>Passkeys are offered with a &ldquo;Maybe later&rdquo; option, and at sign-in the 6-digit code stays right next to the passkey button.</dd></div>
+                        <div><dt>Why</dt><dd>Clients switch when they&rsquo;re ready, and nobody gets locked out.</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame frame--fit">
+                    <a class="zoom" href="assets/images/passkey-modal.png" target="_blank" rel="noopener"><img src="assets/images/passkey-modal.png" alt="Add passkey window in Settings: what passkeys are, a tip to save the first one on a phone or password manager, and an Add passkey button." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">In Settings</p>
+                    <h3>A short explanation before adding one.</h3>
+                    <p>Clients read what a passkey is before they add one. A tip suggests saving the first passkey on a phone or password manager, so it works on all their devices.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame">
+                    <a class="zoom" href="assets/images/passkey-choice.png" target="_blank" rel="noopener"><img src="assets/images/passkey-choice.png" alt="Sign-in step: enter the 6-digit code from an authenticator app, or choose Passkey." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">Signing in</p>
+                    <h3>Code or passkey, on the same screen.</h3>
+                    <p>Clients can type their 6-digit code or tap &ldquo;Passkey&rdquo;. When someone signs in from a new device, we send a 6-digit code to their email to approve it.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="body-copy">
+            <div class="split">
+                <div class="frame frame--fit">
+                    <a class="zoom" href="assets/images/eas-bridge.jpg" target="_blank" rel="noopener"><img src="assets/images/passkey-verify.png" alt="Verify it's you window: use your device passkey or hardware security key to confirm this action, with a Use passkey button and a Contact support link." /></a>
+                </div>
+                <div class="side-copy">
+                    <p class="label">Confirming important actions</p>
+                    <h3>The same passkey protects sensitive steps.</h3>
+                    <p>Before an important action, such as adding a new withdrawal account, clients confirm it&rsquo;s them with their passkey. This is where passkeys and EAS work together.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 05 / How I worked -->
+<section class="section" id="how">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">05</span> / How I worked</p>
+            <div>
+                <h2>From security rules to clear screens.</h2>
+                <p class="lede">The security steps were fixed. My job was to make them easy to understand and easy to finish.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="work-list">
+                <div>
+                    <h3>The usual team</h3>
+                    <p>I worked with the product owner, front-end and BFF developers, stakeholders and compliance.</p>
+                </div>
+                <div>
+                    <h3>Explain each step where it happens</h3>
+                    <p>Every screen says why the step exists, instead of hiding it in a policy page nobody reads.</p>
+                </div>
+                <div>
+                    <h3>Always a way forward</h3>
+                    <p>Resend a code, choose "Maybe later", use the 6-digit code instead of a passkey, or contact support. Clients never get stuck.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 06 / Outcome -->
+<section class="section" id="outcome">
+    <div class="wrap">
+        <div class="section-grid">
+            <p class="section-num"><span class="num">06</span> / Outcome</p>
+            <div>
+                <h2>Stronger security that meets modern standards.</h2>
+                <p class="lede">Both features are live.</p>
+            </div>
+        </div>
+        <div class="body-copy">
+            <div class="outcome-grid">
+                <div>
+                    <p class="big">Passkeys</p>
+                    <p>A faster way to confirm it's you, and protection from phishing.</p>
+                </div>
+                <div>
+                    <p class="big">EAS</p>
+                    <p>Three new security layers for new withdrawal accounts: email, SMS and a 24-hour lock.</p>
+                </div>
+                <div>
+                    <p class="big">Live</p>
+                    <p>Both features are live on web and mobile.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Reflection -->
+<footer class="footer">
+    <div class="wrap">
+        <p class="kicker">Reflection</p>
+        <h2><span class="s">Extra steps only work</span> <span class="s">if clients understand them.</span></h2>
+        <p class="lede">The security itself was set by the rules. The design work was making each extra step clear enough that clients finish it instead of giving up.</p>
+        <p class="next"><a href="../client-center/">Next case study: Client Center</a></p>
+        <div class="contact">
+            <a href="mailto:mchavdarova@gmail.com">mchavdarova@gmail.com</a>
+            <a href="https://www.linkedin.com/in/mchavdarova/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1427 @@
+/* =====================================================================
+   Advanced Trading case study — styles
+   ---------------------------------------------------------------------
+   How this file is organised (keep this order):
+     1. Design tokens        6. Before / after
+     2. Base                 7. Grids (cards, steps, features, outcome)
+     3. Navigation           8. Image layouts (showcase, split, crops,
+     4. Hero                    order form, mobile, error states, lifecycle,
+     5. Sections & quotes       videos, phone + text, path, logic list)
+                             9. Review, notes, footer
+                            10. Tablet (max 960px)
+                            11. Phone (max 720px)
+   Rules:
+   - Each element is styled in ONE place. To change something, edit that
+     rule; do not add a new rule further down.
+   - Screen-size changes go only in the Tablet or Phone block.
+   - No !important and no inline style="" in the HTML.
+   ===================================================================== */
+
+
+/* 1. Design tokens ---------------------------------------------------- */
+:root {
+    --bg: #09090a;
+    --surface-1: #0d0d0f;
+    --surface-2: #101012;
+    --surface-3: #1d1e21;
+    --border: #29292d;
+    --text-heading: #f2f0eb;
+    --text-body: #c9c7c2;
+    --text-tertiary: #8f8f95;
+    --accent: #c99e79;
+    --nav-bg: rgba(9, 9, 10, 0.94);
+
+    --max-width: 1024px;
+    --page-padding: 59.5px;
+    --label-col: 210px;      /* left column that holds "01 / Starting point" */
+    --label-gap: 50px;
+    --text-col-start: calc(var(--label-col) + var(--label-gap)); /* where headings start */
+    --radius: 6px;
+}
+
+
+/* 2. Base ------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-body);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+/* Big headings and text avoid a lonely last word;
+   small headings and labels split into even lines */
+h1, h2, p, figcaption { text-wrap: pretty; }
+h3, h4, .section-num, .quote p, .glance h2 { text-wrap: balance; }
+.work-list h3, .note h4 { text-wrap: pretty; }
+
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* Links around images open the full-size file */
+a.zoom { display: block; cursor: zoom-in; }
+
+.rounded { border-radius: var(--radius); }
+
+/* Screenshots and looping videos */
+.media {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+/* Small status tag, e.g. "Designed, not live yet" */
+.pill {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Looping videos: never show the browser's player controls (Safari shows
+   them while a video is loading or when autoplay is blocked).
+   !important is needed here to override the browser's own styles. */
+video.media { pointer-events: none; }
+video.media::-webkit-media-controls,
+video.media::-webkit-media-controls-enclosure,
+video.media::-webkit-media-controls-panel,
+video.media::-webkit-media-controls-overlay-play-button,
+video.media::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+}
+
+/* Small numbers (section labels, card and list numbers) use the champagne accent */
+.num { color: var(--accent); }
+
+/* Anchor targets land below the sticky nav */
+[id] { scroll-margin-top: 88px; }
+
+.wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--page-padding);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 200;
+    padding: 8px 12px;
+    background: var(--text-heading);
+    color: var(--bg);
+}
+.skip-link:focus { left: 12px; }
+
+/* Small uppercase labels used across the page */
+.kicker,
+.section-num,
+.tag,
+.side-copy .label {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+.kicker { color: var(--accent); }
+
+
+/* 3. Navigation ------------------------------------------------------- */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav .wrap {
+    width: 100%;   /* without this the flex parent shrinks the row and the logo touches the links */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.nav-logo {
+    font-weight: 750;
+    font-size: 14px;
+    letter-spacing: 1.82px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-heading);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--text-tertiary);
+    text-decoration: none;
+}
+.nav-links a:hover { color: var(--text-heading); }
+
+
+/* 4. Hero ------------------------------------------------------------- */
+.hero { padding: 100px 0 0; }
+
+.hero h1 {
+    max-width: 1020px;
+    margin: 18px 0 0;
+    font-weight: 760;
+    font-size: 84.582px;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+}
+
+.hero-lede {
+    max-width: 780px;
+    margin: 42px 0 0;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--text-body);
+}
+
+/* Role / Worked with / Timeline / Status / Platform */
+.meta-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1.6fr) auto auto auto;
+    gap: 28px;
+    margin: 42px 0 0;
+    padding: 23px 0 42px;
+    border-top: 1px solid var(--border);
+}
+/* Four items instead of five (no Status) */
+.meta-row--4 { grid-template-columns: auto minmax(0, 1.6fr) auto auto; }
+
+.meta-item .label {
+    margin: 0 0 6px;
+    font-size: 14px;
+    letter-spacing: 1.17px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+.meta-item .value {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+
+/* Problem / What I did / How I worked / Where it is now */
+.glance {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+}
+.glance > div { padding: 24px 22px 28px; }
+.glance > div:first-child { padding-left: 0; }
+.glance > div + div { border-left: 1px solid var(--border); }
+
+.glance h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.glance p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-body);
+}
+
+.hero-mockup {
+    margin: 22px 40px 16px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+/* 5. Sections & quotes ------------------------------------------------ */
+.section {
+    padding: 126px 0;
+    border-top: 1px solid var(--border);
+}
+.hero + .section { border-top: none; }
+
+/* Label on the left, heading + intro on the right */
+.section-grid {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    gap: var(--label-gap);
+}
+
+.section-num {
+    padding-top: 8px;
+    white-space: nowrap;
+    color: var(--text-tertiary);
+}
+
+.section h2 {
+    max-width: 764px;
+    margin: 0;
+    font-weight: 720;
+    font-size: 54.864px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+}
+
+.section .lede {
+    max-width: 764px;
+    margin: 22px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--text-body);
+}
+.section .lede strong { color: var(--text-heading); }
+
+/* Closing line under the Journey steps, aligned with the headings */
+.section .lede.after-steps { margin: 38px 0 0 var(--text-col-start); }
+
+.body-copy { padding-top: 58px; }
+.body-copy--tight { padding-top: 46px; }
+
+/* Pull quotes. Section-level quotes line up with the headings. */
+.quote {
+    max-width: 920px;
+    margin: 72px 0 16px var(--text-col-start);
+    padding-left: 24px;
+    border-left: 2px solid var(--accent);
+}
+.quote--after-grid { margin-top: 58px; }
+
+.quote p {
+    margin: 0;
+    font-size: 36.576px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--text-heading);
+}
+
+/* Each sentence (.s) stays on one line so quotes break between sentences */
+.quote .s { white-space: nowrap; }
+
+.quote--small p { font-size: 25px; }
+
+
+/* 6. Before / after --------------------------------------------------- */
+.before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+}
+.before-after figure { margin: 0; }
+
+.before-after .tag {
+    margin: 0 0 14px;
+    color: var(--text-tertiary);
+}
+
+.before-after .frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1008 / 776;   /* both frames match the After image */
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--surface-1);
+}
+.before-after .frame a { width: 100%; height: 100%; }
+
+.before-after .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.before-after .frame--cover img { object-fit: cover; }
+
+.before-after figcaption {
+    padding-top: 14px;
+    font-size: 14px;
+    letter-spacing: 0.33px;
+    color: var(--text-tertiary);
+}
+.before-after figcaption strong {
+    font-weight: 650;
+    color: var(--text-heading);
+}
+
+
+/* 7. Grids ------------------------------------------------------------ */
+
+/* Two-column cards: "What made it hard", "Market discovery" */
+.grid-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+}
+.grid-2col > div {
+    padding: 34px;
+    border-bottom: 1px solid var(--border);
+}
+.grid-2col > div:nth-child(odd) { padding-left: 0; }
+.grid-2col > div:nth-child(even) { border-left: 1px solid var(--border); }
+
+.card-num,
+.grid-2col .card-num {
+    margin: 0 0 20px;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+}
+
+.grid-2col h3 {
+    margin: 0 0 10px;
+    font-weight: 650;
+    font-size: 26px;
+    letter-spacing: -0.015em;
+    color: var(--text-heading);
+}
+.grid-2col--compact h3 { font-size: 20px; }
+
+.grid-2col p {
+    max-width: 450px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+/* Journey: six lifecycle steps */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+}
+.steps > div {
+    padding: 27px 22px 30px;
+    border-bottom: 1px solid var(--border);
+}
+.steps > div:first-child { padding-left: 0; }
+.steps > div + div { border-left: 1px solid var(--border); }
+
+.steps h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.28px;
+    text-transform: uppercase;
+    color: var(--text-heading);
+}
+
+.step-num {
+    margin: 7px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--accent);
+}
+
+.step-desc {
+    max-width: 160px;
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+/* Shorter journey with four steps */
+.steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.steps--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* Steps that already existed (muted) vs steps that were added (tagged "New") */
+.steps .is-existing h4,
+.steps .is-existing .step-desc,
+.steps .is-existing .num { color: var(--text-tertiary); }
+.step-tag {
+    display: inline-block;
+    margin: 12px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* Four-column feature rows: "Complexity", "After the trade" */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+.feature-grid > div { padding: 27px 22px 30px; }
+.feature-grid > div:first-child { padding-left: 0; }
+.feature-grid > div + div { border-left: 1px solid var(--border); }
+
+.feature-grid h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-heading);
+}
+
+.feature-grid p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+/* "First release" / "Later phase" tag above a feature */
+.feature-grid .phase {
+    display: inline-block;
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--accent);
+}
+
+/* How I worked: title on the left, text aligned with the headings */
+.work-list { border-top: 1px solid var(--border); }
+.work-list > div {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    gap: var(--label-gap);
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.work-list h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text-heading);
+}
+
+.work-list p {
+    max-width: 620px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-body);
+}
+
+/* Outcome: three big facts */
+.outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+}
+.outcome-grid > div { padding: 26px 22px 0; }
+.outcome-grid > div:first-child { padding-left: 0; }
+.outcome-grid > div + div { border-left: 1px solid var(--border); }
+
+.outcome-grid .big {
+    margin: 0;
+    font-size: 38px;
+    letter-spacing: -0.045em;
+    color: var(--text-heading);
+}
+
+.outcome-grid p:not(.big) {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+
+/* 8. Image layouts ---------------------------------------------------- */
+
+/* Full-width screenshot (Market discovery) */
+.showcase { padding-top: 58px; }
+.showcase img { width: 100%; border-radius: var(--radius); }
+
+.showcase-caption {
+    padding-top: 16px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+/* Image left, text right (Trading terms, Review) */
+.split {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.split .frame {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+.split .frame img { width: 100%; }
+
+/* Two screenshots side by side inside one frame */
+.dual-shot {
+    display: grid;
+    grid-template-columns: 1fr 1.16fr;
+    align-items: end;
+}
+
+.side-copy .label {
+    margin: 0 0 12px;
+    color: var(--text-tertiary);
+}
+
+.side-copy h3 {
+    margin: 0 0 18px;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+}
+
+.side-copy p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+.side-copy .quote { margin: 36px 0 16px; }
+
+/* Wide before/after pair (e.g. two tables): frames match the crop's shape */
+.before-after--wide .frame { aspect-ratio: 2100 / 1300; }
+.before-after--wide .frame .crop { width: 100%; border-radius: 0; }
+/* Before/after pair of two narrow crops (e.g. a form field and its warning) */
+.before-after--strip .frame { aspect-ratio: 748 / 356; }
+.before-after--strip .frame .crop { width: 100%; border-radius: 0; }
+
+/* Full-width recording with the design decision underneath */
+.decision {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 50px;
+    padding-top: 28px;
+}
+.decision .label { grid-column: 1 / -1; margin: 0; }
+.decision h3 { margin: 0; }
+/* Two text blocks in a row need clear separation */
+.decision + .decision { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--border); }
+
+/* Crop part of a larger screenshot without editing the file.
+   Each modifier sets which part to show (fractions of the image, 0–1)
+   and the shape of the visible box (--ar). */
+.crop {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ar);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+.crop img {
+    position: absolute;
+    max-width: none;
+    width: calc(100% / (var(--x1) - var(--x0)));
+    left: calc(-100% * var(--x0) / (var(--x1) - var(--x0)));
+    top: calc(-100% * var(--y0) / (var(--y1) - var(--y0)));
+}
+
+/* Order form, from order-architecture.png */
+.crop--order-form   { --x0: .669; --y0: .134; --x1: .948; --y1: .746; --ar: 380 / 640; max-width: 420px; }
+/* Open orders table, from order-architecture.png */
+.crop--open-orders  { --x0: .110; --y0: .595; --x1: .617; --y1: .856; --ar: 690 / 273; }
+/* Three error states, empty space at the bottom removed */
+.crop--error-states { --x0: 0;    --y0: 0;    --x1: 1;    --y1: .875; --ar: 1315 / 719; }
+
+/* Markets table with Trade buttons, from markets-full-page.jpg */
+.crop--markets-table { --x0: .2396; --y0: .5876; --x1: .96875; --y1: .962; --ar: 2100 / 1300; }
+/* Top of the Markets page: promo banner + winners/losers, from markets-full-page.jpg */
+.crop--markets-top { --x0: .24; --y0: .065; --x1: .99; --y1: .365; --ar: 2160 / 1042; }
+/* Old Markets table, from markets-before.png (same shape as the new one) */
+.crop--markets-table-before { --x0: .2465; --y0: .4575; --x1: .96875; --y1: 1; --ar: 2100 / 1300; }
+/* EAS step card with its progress list, from eas-email/eas-sms.jpg */
+.crop--eas-step  { --x0: .235; --y0: .19; --x1: .97; --y1: .84; --ar: 1250 / 734; }
+/* EAS final step (shorter card), from eas-ready.jpg */
+.crop--eas-ready { --x0: .235; --y0: .19; --x1: .97; --y1: .68; --ar: 1250 / 553; }
+/* Relationship team panel, from cc-inbox.jpg */
+.crop--cc-team { --x0: .80; --y0: .15; --x1: .995; --y1: .87; --ar: 331 / 812; }
+
+/* Next best action card, empty margins trimmed, from next-best-action.png */
+.crop--nba { --x0: .035; --y0: .035; --x1: .965; --y1: .845; --ar: 748 / 277; }
+
+/* Order form: cropped form left, numbered list right */
+.order-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) 1fr;
+    gap: 70px;
+    align-items: start;
+}
+.order-form-shot { margin: 0; }
+
+.arch-list div {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+.arch-list div:first-child { padding-top: 0; }
+
+.arch-list h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.arch-list p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+/* Mobile screens: caption above, so all three phones start level */
+.mobile-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    padding-top: 58px;
+}
+
+.mobile-row figure {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    margin: 0;
+}
+
+.mobile-row figcaption {
+    min-height: 3em;
+    padding: 0 0 14px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+.mobile-row img { width: 100%; border-radius: var(--radius); }
+
+/* Error states: captions sit under their matching screen.
+   Column sizes follow failure-states.png: 3 screens of 387px with 77px gaps. */
+.states-shot {
+    margin-top: 58px;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.states-captions {
+    display: grid;
+    grid-template-columns: 387fr 77fr 387fr 77fr 387fr;
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+}
+.states-captions > div { padding-top: 24px; }
+.states-captions > div:nth-child(2) { grid-column: 3; }
+.states-captions > div:nth-child(3) { grid-column: 5; }
+
+.states-captions h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.states-captions p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+}
+
+/* After the trade: open orders above, history below */
+.lifecycle-shots {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+    padding-top: 58px;
+}
+.lifecycle-shots figure { margin: 0; }
+
+.lifecycle-shots figcaption {
+    padding-top: 12px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+
+/* Phone screen left, text right (one phone screenshot or video) */
+.phone-split {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+/* Before / after paths: rows of steps joined by arrows */
+.path-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 38px;
+}
+
+.path-card {
+    padding: 22px 24px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+.path-card--after { border-color: var(--accent); }
+
+.path-card .tag {
+    margin: 0 0 16px;
+    color: var(--text-tertiary);
+}
+.path-card--after .tag { color: var(--accent); }
+
+.path-row { margin: 0 0 18px; }
+.path-row:last-child { margin-bottom: 0; }
+
+.path-row p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+.path-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.path-steps li {
+    position: relative;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--surface-3);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+/* Arrow between steps, drawn outside the chip */
+.path-steps li + li::before {
+    content: "→";
+    position: absolute;
+    left: -21px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 400;
+    color: var(--text-tertiary);
+}
+/* "or" between two alternatives: plain text, no arrows */
+.path-steps .path-or {
+    padding: 0;
+    background: none;
+    font-weight: 400;
+    color: var(--text-tertiary);
+}
+.path-steps .path-or::before,
+.path-steps .path-or + li::before { content: none; }
+.path-steps li + .path-or { margin-left: -22px; }
+.path-steps .path-or + li { margin-left: -22px; }
+
+/* Step that is hidden (three-dot menu) */
+.path-steps .is-hidden {
+    background: none;
+    border-style: dashed;
+    border-color: var(--text-tertiary);
+    color: var(--text-tertiary);
+}
+/* Visible main action */
+.path-steps .is-primary { background: #e0263f; color: #fff; }
+
+/* Next best action: numbered rules in priority order */
+.logic-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.logic-list li {
+    display: grid;
+    grid-template-columns: 40px 290px minmax(0, 1fr);
+    gap: 20px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.logic-num {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+.logic-stage {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-heading);
+}
+.logic-stage span {
+    margin: 0 6px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+}
+
+.logic-when {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+
+.logic-note {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+/* 9. Review, notes, footer -------------------------------------------- */
+.review-rows {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.review-rows .row {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.review-rows .row strong {
+    min-width: 150px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--text-heading);
+}
+
+.review-rows .row span { color: var(--text-tertiary); }
+
+.note {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: var(--surface-3);
+}
+
+.note h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.note p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+
+.footer {
+    padding: 150px 0 130px;
+    border-top: 1px solid var(--border);
+}
+
+.footer h2 {
+    max-width: 980px;
+    margin: 18px 0 0;
+    font-weight: 400;
+    font-size: 68.58px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+}
+.footer h2 .s { display: block; }  /* one sentence per line */
+
+.footer .lede {
+    max-width: 780px;
+    margin: 25px 0 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+
+.footer .next {
+    margin: 40px 0 0;
+    font-size: 16px;
+    color: var(--text-tertiary);
+}
+
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.footer .next a,
+.contact a {
+    color: var(--text-heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* Problem / Decision / Why list, used next to a screenshot or under it */
+.pdw { margin: 20px 0 0; }
+.pdw > div {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+}
+.pdw dt {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 2px;
+}
+.pdw dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+.decision .pdw { margin-top: 0; }
+
+/* Client Center: relationship team panel, from cc-inbox.jpg */
+.crop--cc-team { --x0: .804; --y0: .155; --x1: .992; --y1: .862; --ar: 320 / 798; }
+
+/* Two phone screenshots side by side */
+.mobile-row--2 { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: start; }
+
+/* A plain list of chips, no arrows (e.g. "Email · Phone · Telegram") */
+.path-steps--plain { gap: 8px; }
+.path-steps--plain li + li::before { content: none; }
+
+/* Chips without arrows (a list of options, not a sequence) */
+.path-steps--plain { gap: 8px; }
+.path-steps--plain li + li::before { content: none; }
+
+/* Two phone screens side by side */
+.mobile-row--2 { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: start; }
+
+/* Hero with a desktop screen and a phone screen side by side */
+.hero-duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
+    gap: 20px;
+    align-items: end;
+}
+.hero-duo img { border-radius: var(--radius); }
+
+/* A small screenshot (e.g. a dialog) shown at its own size, centred in its frame */
+.split .frame--fit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+.split .frame--fit img { width: auto; max-width: 100%; }
+
+/* Code/rule blocks on the page */
+.code-block {
+    margin: 0;
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--text-body);
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+.code-block .rule-comment { color: var(--text-tertiary); }
+.code-block .rule-key { color: var(--accent); }
+
+/* Timeline: vertical steps */
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+.timeline li:first-child { padding-top: 0; }
+.timeline-dot {
+    width: 10px; height: 10px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.timeline-dot--red { background: #e0263f; }
+.timeline-dot--green { background: #3dbd5d; }
+.timeline h4 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--text-heading); }
+.timeline p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-body); }
+
+/* Connection diagram: boxes with arrows */
+.pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.pipe-box {
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+.pipe-arrow { color: var(--accent); font-size: 18px; }
+
+/* Big stat number inline */
+.stat-big {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-heading);
+    line-height: 1;
+}
+.stat-unit { font-size: 24px; font-weight: 600; color: var(--accent); }
+
+/* Light-mode screenshots on the dark page */
+.frame--light { background: #f7f7f7; }
+.mobile-row--light img { background: #fff; }
+
+/* A crop inside ANY frame (before/after, split, showcase) keeps its own
+   sizing instead of the frame's default "width: 100%" for images. Same
+   selector specificity as .split/.before-after .frame img, so it must stay
+   BELOW those rules to win. */
+.frame .crop img {
+    width: calc(100% / (var(--x1) - var(--x0)));
+    height: auto;
+    object-fit: fill;
+}
+
+/* ===== HOME PAGE ===== */
+
+/* Intro block at the top of the home page */
+.home-hero { padding: 120px 0 0; }
+.home-hero h1 {
+    max-width: 1000px;
+    margin: 20px 0 0;
+    font-weight: 760;
+    font-size: 72px;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--text-heading);
+}
+.home-hero .hero-lede { max-width: 720px; }
+
+/* Case study cards */
+.case-list { border-top: 1px solid var(--border); margin-top: 20px; }
+
+.case-card {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) minmax(0, 380px);
+    gap: 40px;
+    align-items: start;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+.case-card:hover { background: var(--surface-1); }
+.case-card:hover h2 { color: var(--accent); }
+
+.case-num {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 6px;
+}
+
+.case-card h2 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-heading);
+    transition: color 0.15s ease;
+}
+
+.case-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-body);
+    max-width: 560px;
+}
+
+.case-proves {
+    margin: 14px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    color: var(--text-tertiary);
+}
+.case-proves strong { color: var(--accent); font-weight: 600; }
+
+.case-thumb {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface-2);
+    aspect-ratio: 16 / 10;
+}
+.case-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* About section with portrait */
+.about-split {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 70px;
+    align-items: start;
+}
+.portrait {
+    width: 100%;
+    border-radius: var(--radius);
+    display: block;
+}
+.about-text p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-body);
+    margin: 0 0 18px;
+    max-width: 660px;
+}
+.about-text p:last-child { margin-bottom: 0; }
+
+/* Career / skills rows */
+.fact-rows { border-top: 1px solid var(--border); margin-top: 32px; }
+.fact-rows > div {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+.fact-rows dt, .fact-rows .fact-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin: 0;
+    padding-top: 2px;
+}
+.fact-rows dd, .fact-rows .fact-value {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-body);
+}
+
+/* CV download button */
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 13px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.cv-button:hover { background: var(--accent); color: var(--bg); }
+
+/* Recommendations */
+.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.rec {
+    padding: 28px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+.rec blockquote {
+    margin: 0 0 20px;
+    padding: 0;
+    border: none;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-body);
+}
+.rec-author { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rec-name { font-size: 14px; font-weight: 700; color: var(--text-heading); }
+.rec-role { font-size: 13px; color: var(--text-tertiary); }
+
+/* 10. Tablet (max 960px) ---------------------------------------------- */
+@media (max-width: 960px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.6px; }
+
+    .hero h1 { font-size: 60px; }
+    .meta-row { grid-template-columns: repeat(3, auto); justify-content: start; }
+
+    .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .glance > div:nth-child(3) { padding-left: 0; border-left: none; }
+
+    /* Label moves above the heading */
+    .section-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .section-num { margin: 0; padding-top: 0; }
+    .section h2 { font-size: 42px; }
+    .quote,
+    .section .lede.after-steps { margin-left: 0; }
+
+    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps > div:nth-child(4) { padding-left: 0; border-left: none; }
+
+    .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feature-grid > div:nth-child(3) { padding-left: 0; border-left: none; }
+
+    .work-list > div { grid-template-columns: 1fr; gap: 10px; }
+    .decision { grid-template-columns: 1fr; gap: 14px; }
+    .pdw > div { grid-template-columns: 1fr; gap: 4px; }
+
+    .split,
+    .order-form-layout { grid-template-columns: 1fr; }
+    .split { gap: 36px; }
+
+    .steps--4, .steps--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps--4 > div:nth-child(4) { padding-left: 22px; border-left: 1px solid var(--border); }
+    .steps--5 > div:nth-child(4) { padding-left: 22px; border-left: 1px solid var(--border); }
+    .phone-split { grid-template-columns: minmax(0, 240px) 1fr; gap: 40px; }
+    .path-compare { grid-template-columns: 1fr; }
+    .logic-list li { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; }
+    .logic-when { grid-column: 2; }
+
+    .home-hero h1 { font-size: 52px; }
+    .case-card { grid-template-columns: 40px minmax(0, 1fr); gap: 24px; }
+    .case-thumb { grid-column: 2; max-width: 420px; }
+    .about-split { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 40px; }
+    .recs { grid-template-columns: 1fr; }
+    .outcome-grid .big { font-size: 28px; letter-spacing: -0.03em; }
+    .footer h2 { font-size: 48px; }
+}
+
+
+/* 11. Phone (max 720px) ----------------------------------------------- */
+@media (max-width: 720px) {
+    :root { --page-padding: 24px; }
+
+    .nav-links { display: none; }
+
+    .hero h1 { font-size: 44px; }
+    .meta-row { grid-template-columns: 1fr 1fr; }
+
+    .glance { grid-template-columns: 1fr; }
+    .glance > div { padding: 24px 0 28px; border-left: none; }
+    .glance > div + div { border-left: none; border-top: 1px solid var(--border); }
+
+    .section { padding: 84px 0; }
+    .section h2 { font-size: 32px; overflow-wrap: break-word; }
+
+    .quote p { font-size: 26px; }
+    .quote .s { display: block; white-space: normal; }  /* one sentence per line */
+
+    .before-after { grid-template-columns: 1fr; }
+
+    .grid-2col { grid-template-columns: 1fr; }
+    .grid-2col > div { padding: 34px 0; }
+    .grid-2col > div:nth-child(even) { border-left: none; }
+
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps > div,
+    .steps > div + div { padding-left: 0; border-left: none; }
+
+    .feature-grid > div,
+    .feature-grid > div + div { padding: 20px 16px 20px 0; border-left: none; }
+    .feature-grid > div:nth-child(n + 3) { border-top: 1px solid var(--border); }
+
+    .side-copy h3 { font-size: 30px; }
+
+    .mobile-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .states-captions { grid-template-columns: 1fr; }
+    .states-captions > div:nth-child(n) { grid-column: 1; padding: 20px 0; }
+    .states-captions > div + div { border-top: 1px solid var(--border); }
+
+    .review-rows .row { flex-direction: column; gap: 2px; }
+
+    .outcome-grid { grid-template-columns: 1fr; }
+    .outcome-grid > div { padding: 22px 0; border-left: none; }
+    .outcome-grid > div:first-child { padding-top: 26px; }
+    .outcome-grid > div + div { border-left: none; border-top: 1px solid var(--border); }
+    .outcome-grid .big { font-size: 32px; }
+
+    .steps--4 > div:nth-child(4), .steps--5 > div:nth-child(4) { padding-left: 0; border-left: none; }
+    .steps--4, .steps--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phone-split { grid-template-columns: 1fr; gap: 32px; }
+    .hero-duo { grid-template-columns: 1fr; }
+    .hero-duo img + img { max-width: 220px; margin: 0 auto; }
+    .phone-split .media { max-width: 260px; margin: 0 auto; }
+    .path-card { padding: 18px 14px 20px; }
+    .path-steps { gap: 8px 22px; }
+    .path-steps li { padding: 5px 7px; font-size: 12px; }
+    .path-steps li + li::before { left: -17px; }
+    .path-steps li + .path-or,
+    .path-steps .path-or + li { margin-left: -16px; }
+
+    .home-hero { padding: 80px 0 0; }
+    .home-hero h1 { font-size: 40px; }
+    .case-card { grid-template-columns: 1fr; gap: 16px; padding: 30px 0; }
+    .case-card h2 { font-size: 26px; }
+    .case-num { padding-top: 0; }
+    .case-thumb { grid-column: 1; max-width: none; }
+    .about-split { grid-template-columns: 1fr; gap: 28px; }
+    .portrait { max-width: 240px; }
+    .fact-rows > div { grid-template-columns: 1fr; gap: 4px; }
+    .footer h2 { font-size: 34px; }
+}
+
+/* Motion preference */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
